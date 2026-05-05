@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIS 104 — Midterm Exam Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0e0f14;--bg2:#13151d;--bg3:#1a1d28;--surface:#1e2233;--surface2:#252a3a;
+  --border:#2e3450;--u1:#4fa8e0;--u1dim:#1e3a52;--u2:#b57bee;--u2dim:#3a2455;
+  --u3:#f5864a;--u3dim:#4a2a18;--gold:#e8c96a;--green:#56d49a;--red:#f07070;
+  --text:#e8eaf0;--text2:#9ca3bc;--text3:#6b728f;--radius:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.65;}
+
+#sidebar{position:fixed;top:0;left:0;width:230px;height:100vh;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:200;padding-bottom:2rem;}
+#sidebar-header{padding:1.1rem 1rem;background:var(--surface);border-bottom:1px solid var(--border);font-family:'Playfair Display',serif;font-size:.95rem;font-weight:900;color:var(--gold);}
+#sidebar-header span{display:block;font-size:.62rem;font-family:'JetBrains Mono',monospace;color:var(--text3);font-weight:400;margin-top:.2rem;letter-spacing:.1em;}
+.nav-section{padding:.55rem .8rem .25rem;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);}
+.nav-link{display:block;padding:.4rem 1rem .4rem 1.3rem;color:var(--text2);font-size:.8rem;text-decoration:none;border-left:3px solid transparent;transition:all .15s;font-family:'Source Serif 4',serif;}
+.nav-link:hover{color:var(--text);background:var(--surface);}
+.nav-link.u1{border-left-color:var(--u1);}
+.nav-link.u2{border-left-color:var(--u2);}
+.nav-link.u3{border-left-color:var(--u3);}
+
+#main{margin-left:230px;padding:0 2.2rem 4rem 2.2rem;max-width:1080px;}
+
+#hero{padding:3rem 0 1.8rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem;}
+#hero h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--gold);line-height:1.1;}
+#hero p{color:var(--text2);margin-top:.6rem;font-size:.97rem;max-width:580px;}
+.hero-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem;}
+.tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.07em;padding:.28rem .65rem;border-radius:20px;border:1px solid;}
+.tag-u1{color:var(--u1);border-color:var(--u1dim);background:rgba(79,168,224,.08);}
+.tag-u2{color:var(--u2);border-color:var(--u2dim);background:rgba(181,123,238,.08);}
+.tag-u3{color:var(--u3);border-color:var(--u3dim);background:rgba(245,134,74,.08);}
+.tag-gold{color:var(--gold);border-color:rgba(232,201,106,.3);background:rgba(232,201,106,.08);}
+
+.section{margin-bottom:2.8rem;scroll-margin-top:1.5rem;}
+.section-header{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.3rem;border-radius:var(--radius) var(--radius) 0 0;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:#fff;}
+.section-header .sicon{font-size:1.3rem;}
+.sh-u1{background:linear-gradient(135deg,var(--u1dim),#162a3d);border:1px solid rgba(79,168,224,.3);}
+.sh-u2{background:linear-gradient(135deg,var(--u2dim),#221438);border:1px solid rgba(181,123,238,.3);}
+.sh-u3{background:linear-gradient(135deg,var(--u3dim),#2e1a0e);border:1px solid rgba(245,134,74,.3);}
+.sh-gold{background:linear-gradient(135deg,#3a3010,#1e1808);border:1px solid rgba(232,201,106,.3);}
+.sh-green{background:linear-gradient(135deg,#0e3020,#0a1e12);border:1px solid rgba(86,212,154,.3);}
+.section-body{background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:1.4rem;}
+
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;transition:border-color .2s;}
+.card:hover{border-color:var(--gold);}
+.card h4{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--gold);margin-bottom:.4rem;}
+.card p,.card ul{font-size:.85rem;color:var(--text2);}
+.card ul{padding-left:1.1rem;}
+.card ul li{margin-bottom:.2rem;}
+.card .meta{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--text3);letter-spacing:.06em;margin-bottom:.35rem;}
+
+.term-table{width:100%;border-collapse:collapse;}
+.term-table th{text-align:left;padding:.55rem .75rem;font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.1em;color:var(--text3);border-bottom:1px solid var(--border);}
+.term-table td{padding:.6rem .75rem;border-bottom:1px solid rgba(46,52,80,.5);vertical-align:top;}
+.term-table tr:hover td{background:var(--surface2);}
+.term-name{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.77rem;color:var(--gold);white-space:nowrap;min-width:150px;}
+.term-def{font-size:.84rem;color:var(--text2);}
+.unit-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:600;letter-spacing:.1em;padding:.13rem .45rem;border-radius:4px;}
+.ul1{background:var(--u1dim);color:var(--u1);}
+.ul2{background:var(--u2dim);color:var(--u2);}
+.ul3{background:var(--u3dim);color:var(--u3);}
+
+.qa-block{border-left:3px solid;padding:.85rem .95rem;margin-bottom:.9rem;background:var(--bg3);border-radius:0 var(--radius) var(--radius) 0;}
+.qa-block.u1{border-color:var(--u1);}
+.qa-block.u2{border-color:var(--u2);}
+.qa-block.u3{border-color:var(--u3);}
+.qa-q{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:700;color:var(--text);margin-bottom:.45rem;}
+.qa-a{font-size:.85rem;color:var(--text2);line-height:1.72;}
+
+.timeline{position:relative;padding-left:1.8rem;}
+.timeline::before{content:'';position:absolute;left:5px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--u1),var(--u2),var(--u3));border-radius:1px;}
+.tl-item{position:relative;padding:0 0 1rem 1.3rem;}
+.tl-dot{position:absolute;left:-1.45rem;top:.22rem;width:10px;height:10px;border-radius:50%;border:2px solid var(--bg);}
+.tl-item.u1 .tl-dot{background:var(--u1);}
+.tl-item.u2 .tl-dot{background:var(--u2);}
+.tl-item.u3 .tl-dot{background:var(--u3);}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;letter-spacing:.08em;}
+.tl-item.u1 .tl-date{color:var(--u1);}
+.tl-item.u2 .tl-date{color:var(--u2);}
+.tl-item.u3 .tl-date{color:var(--u3);}
+.tl-event{font-weight:600;font-size:.88rem;color:var(--text);margin:.1rem 0;}
+.tl-sig{font-size:.8rem;color:var(--text2);}
+
+#flashcard-arena{position:relative;min-height:260px;display:flex;flex-direction:column;align-items:center;}
+.fc-card{width:100%;max-width:660px;background:var(--bg3);border:2px solid var(--border);border-radius:14px;padding:1.8rem;text-align:center;cursor:pointer;transition:border-color .2s,transform .1s;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;user-select:none;}
+.fc-card:hover{border-color:var(--gold);}
+.fc-card:active{transform:scale(.99);}
+.fc-term{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--gold);line-height:1.2;}
+.fc-hint{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);margin-top:.7rem;letter-spacing:.08em;}
+.fc-answer{display:none;text-align:left;width:100%;}
+.fc-answer.visible{display:block;}
+.fc-when{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--u3);margin-bottom:.35rem;}
+.fc-who{font-size:.87rem;color:var(--text);line-height:1.6;margin-bottom:.45rem;}
+.fc-why{font-size:.8rem;color:var(--text2);font-style:italic;line-height:1.6;}
+.fc-term-shown{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--gold);margin-bottom:.7rem;}
+.fc-divider{width:50px;height:2px;background:var(--gold);border-radius:1px;margin:.6rem auto;}
+.fc-controls{display:flex;gap:.7rem;margin-top:1.1rem;align-items:center;flex-wrap:wrap;justify-content:center;}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;padding:.5rem 1.1rem;border-radius:6px;border:1px solid;cursor:pointer;transition:all .15s;font-weight:600;}
+.btn-gold{color:var(--gold);border-color:rgba(232,201,106,.4);background:rgba(232,201,106,.08);}
+.btn-gold:hover{background:rgba(232,201,106,.18);}
+.btn-green{color:var(--green);border-color:rgba(86,212,154,.4);background:rgba(86,212,154,.08);}
+.btn-green:hover{background:rgba(86,212,154,.18);}
+.btn-red{color:var(--red);border-color:rgba(240,112,112,.4);background:rgba(240,112,112,.08);}
+.btn-red:hover{background:rgba(240,112,112,.18);}
+.btn-dim{color:var(--text3);border-color:var(--border);background:transparent;}
+.btn-dim:hover{color:var(--text);background:var(--surface2);}
+.fc-progress{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--text3);}
+.known-counter{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text2);}
+.fc-filter-bar{display:flex;gap:.45rem;margin-bottom:1.1rem;flex-wrap:wrap;}
+.fc-filter{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.32rem .75rem;border-radius:20px;border:1px solid;cursor:pointer;transition:all .15s;}
+.fc-filter.u1{color:var(--u1);border-color:var(--u1dim);background:rgba(79,168,224,.08);}
+.fc-filter.u1.active{background:rgba(79,168,224,.25);}
+.fc-filter.u2{color:var(--u2);border-color:var(--u2dim);background:rgba(181,123,238,.08);}
+.fc-filter.u2.active{background:rgba(181,123,238,.25);}
+.fc-filter.u3{color:var(--u3);border-color:var(--u3dim);background:rgba(245,134,74,.08);}
+.fc-filter.u3.active{background:rgba(245,134,74,.25);}
+.fc-filter.all{color:var(--gold);border-color:rgba(232,201,106,.3);background:rgba(232,201,106,.08);}
+.fc-filter.all.active{background:rgba(232,201,106,.22);}
+.known-badge{position:absolute;top:.7rem;right:.7rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;padding:.18rem .45rem;border-radius:4px;}
+.known-badge.known{background:rgba(86,212,154,.2);color:var(--green);border:1px solid rgba(86,212,154,.3);}
+.known-badge.unknown{background:rgba(240,112,112,.15);color:var(--red);border:1px solid rgba(240,112,112,.3);}
+
+.test-question{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem;margin-bottom:.9rem;}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--text3);letter-spacing:.1em;margin-bottom:.38rem;}
+.q-text{font-size:.9rem;color:var(--text);margin-bottom:.85rem;font-weight:500;}
+.q-choices{display:flex;flex-direction:column;gap:.38rem;}
+.q-choice{padding:.5rem .85rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.83rem;color:var(--text2);transition:all .15s;text-align:left;font-family:'Source Serif 4',serif;}
+.q-choice:hover:not(.disabled){border-color:var(--gold);color:var(--text);}
+.q-choice.correct{background:rgba(86,212,154,.15);border-color:var(--green);color:var(--green);}
+.q-choice.wrong{background:rgba(240,112,112,.12);border-color:var(--red);color:var(--red);}
+.q-choice.disabled{cursor:default;pointer-events:none;}
+.q-explanation{display:none;margin-top:.65rem;padding:.65rem;background:var(--surface);border-radius:6px;font-size:.8rem;color:var(--text2);font-style:italic;line-height:1.65;}
+.q-explanation.visible{display:block;}
+.score-bar{display:flex;align-items:center;gap:1rem;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.1rem;margin-bottom:1.4rem;}
+.score-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);}
+.score-label{font-size:.8rem;color:var(--text2);}
+.test-tabs{display:flex;gap:.38rem;margin-bottom:1.4rem;flex-wrap:wrap;}
+.test-tab{font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.42rem .95rem;border-radius:6px;border:1px solid var(--border);cursor:pointer;color:var(--text3);background:transparent;transition:all .15s;}
+.test-tab.active{background:var(--surface);color:var(--gold);border-color:rgba(232,201,106,.4);}
+.test-tab:hover:not(.active){color:var(--text);background:var(--surface2);}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+.tip{background:rgba(86,212,154,.07);border:1px solid rgba(86,212,154,.2);border-radius:var(--radius);padding:.75rem .95rem;margin-bottom:.55rem;font-size:.84rem;color:var(--text2);line-height:1.65;}
+.tip::before{content:'💡 ';}
+.warn{background:rgba(240,112,112,.07);border:1px solid rgba(240,112,112,.2);border-radius:var(--radius);padding:.75rem .95rem;margin-bottom:.55rem;font-size:.84rem;color:var(--text2);line-height:1.65;}
+.warn::before{content:'⚠️ ';}
+h3.sub{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--gold);margin:1.1rem 0 .55rem;padding-bottom:.28rem;border-bottom:1px solid var(--border);}
+.essay-formula{display:grid;grid-template-columns:2rem 1fr;gap:.55rem 1rem;align-items:start;margin:.9rem 0;}
+.esn{width:2rem;height:2rem;border-radius:50%;background:var(--gold);color:var(--bg);font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.est{font-size:.86rem;color:var(--text2);padding-top:.38rem;}
+.est strong{color:var(--text);}
+
+.ra summary{cursor:pointer;list-style:none;padding:.75rem .95rem;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.38rem;font-family:'Playfair Display',serif;font-size:.97rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:.65rem;transition:background .15s;}
+.ra summary:hover{background:var(--surface);}
+.ra[open] summary{background:var(--surface);color:var(--gold);border-radius:var(--radius) var(--radius) 0 0;margin-bottom:0;}
+.rb{background:var(--bg3);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius) var(--radius);padding:.95rem 1.1rem;margin-bottom:.38rem;}
+.rb ul{padding-left:1.2rem;}
+.rb li{font-size:.84rem;color:var(--text2);margin-bottom:.32rem;line-height:1.55;}
+.connect{margin-top:.65rem;padding:.48rem .65rem;background:rgba(232,201,106,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;font-size:.8rem;color:var(--text2);font-style:italic;}
+.connect strong{color:var(--gold);}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div id="sidebar-header">HIS 104<span>MIDTERM EXAM GUIDE S26</span></div>
+  <div class="nav-section">Overview</div>
+  <a class="nav-link" href="#exam-info">📋 Exam Format</a>
+  <a class="nav-link" href="#essay-guide">✍️ Essay Writing Guide</a>
+  <div class="nav-section">Unit 1 — Early Modern</div>
+  <a class="nav-link u1" href="#u1-readings">📖 Readings</a>
+  <a class="nav-link u1" href="#u1-terms">🔑 Key Terms</a>
+  <a class="nav-link u1" href="#u1-qa">✅ Key Questions</a>
+  <div class="nav-section">Unit 2 — Imperialism</div>
+  <a class="nav-link u2" href="#u2-readings">📖 Readings</a>
+  <a class="nav-link u2" href="#u2-terms">🔑 Key Terms</a>
+  <a class="nav-link u2" href="#u2-qa">✅ Key Questions</a>
+  <div class="nav-section">Unit 3 — Nationalism</div>
+  <a class="nav-link u3" href="#u3-readings">📖 Readings</a>
+  <a class="nav-link u3" href="#u3-terms">🔑 Key Terms</a>
+  <a class="nav-link u3" href="#u3-qa">✅ Key Questions</a>
+  <div class="nav-section">Study Tools</div>
+  <a class="nav-link" href="#timeline">📅 Master Timeline</a>
+  <a class="nav-link" href="#flashcards">🃏 ID Flashcards</a>
+  <a class="nav-link" href="#practice">📝 Practice Tests</a>
+</nav>
+
+<div id="main">
+
+<div id="hero">
+  <h1>HIS 104<br>Midterm Exam Guide</h1>
+  <p>Complete study system — readings summaries, ID flashcards, essay Q&A, master timeline, and 5 practice tests.</p>
+  <div class="hero-tags">
+    <span class="tag tag-u1">Unit 1: Early Modern East Asia</span>
+    <span class="tag tag-u2">Unit 2: Imperialism &amp; Upheaval</span>
+    <span class="tag tag-u3">Unit 3: Nationalism &amp; War</span>
+    <span class="tag tag-gold">60 min · MC + ID + Short Answer</span>
+  </div>
+</div>
+
+<!-- EXAM FORMAT -->
+<div class="section" id="exam-info">
+  <div class="section-header sh-gold"><span class="sicon">📋</span><h2>Exam Format &amp; Rules</h2></div>
+  <div class="section-body">
+    <div class="card-grid">
+      <div class="card"><div class="meta">FORMAT 1</div><h4>Multiple Choice</h4><p>Same style as lecture quizzes. Tests factual recall on concepts, people, events. Watch out for tricky distractors — read every option carefully.</p></div>
+      <div class="card"><div class="meta">FORMAT 2</div><h4>ID Questions (1–3 sentences)</h4><p>Answer: <strong>Who/What?</strong> + <strong>Where/When?</strong> + <strong>Why significant to the course?</strong> Use contextual markers like "the Edo period" — no exact year needed.</p></div>
+      <div class="card"><div class="meta">FORMAT 3</div><h4>Short Answer (4–6 sentences)</h4><p>Based on Key Questions. Be concise — no filler. Direct claim → context → 2 specific examples → nuance → significance.</p></div>
+      <div class="card"><div class="meta">LOGISTICS</div><h4>Cheat Sheet Rules</h4><p>1 piece of A4 paper, <strong>handwritten</strong>, one or both sides. Printed sheets NOT allowed. Submit cheat sheet with exam. 60 minutes total.</p></div>
+    </div>
+    <div class="tip" style="margin-top:1rem">For your A4 cheat sheet: prioritize ID definitions (who/what/when/why), key dates, and 2–3 bullets per major essay topic. Use abbreviations to fit more.</div>
+  </div>
+</div>
+
+<!-- ESSAY GUIDE -->
+<div class="section" id="essay-guide">
+  <div class="section-header sh-green"><span class="sicon">✍️</span><h2>Essay Writing Guide</h2></div>
+  <div class="section-body">
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Perfect 4–6 Sentence Structure</h3>
+        <div class="essay-formula">
+          <div class="esn">1</div><div class="est"><strong>CLAIM:</strong> Answer directly. Bold and specific. No throat-clearing.</div>
+          <div class="esn">2</div><div class="est"><strong>CONTEXT:</strong> Historical background — who, when, and why it mattered.</div>
+          <div class="esn">3</div><div class="est"><strong>EVIDENCE 1:</strong> Specific example from readings. Name people, events, texts.</div>
+          <div class="esn">4</div><div class="est"><strong>EVIDENCE 2:</strong> Second contrasting/supporting example. Cite both readings AND slides.</div>
+          <div class="esn">5</div><div class="est"><strong>NUANCE:</strong> Acknowledge complexity — contradictory? contested? incomplete? This earns top marks.</div>
+          <div class="esn">6</div><div class="est"><strong>SIGNIFICANCE:</strong> Why does it matter beyond the moment? Link to a course theme.</div>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">5 Big Cross-Unit Themes</h3>
+        <div class="tip">State responses to external pressure: China (forced open), Japan (rapid Meiji adaptation), Korea (colonized), Vietnam (internal division → French conquest).</div>
+        <div class="tip">Social hierarchy enabling/limiting change: mibunsei (Japan), yangban (Korea), gentry (China) determined who could act and how.</div>
+        <div class="tip">Nationalism as a defensive response to imperialism: Sun Yat-sen, Ho Chi Minh, March First all emerge FROM colonialism.</div>
+        <div class="tip">Readings = ground-level evidence for slide-level structures. Always cite both.</div>
+        <div class="tip">Collaboration vs. resistance: no simple binary. Ask: what were the options? What were the stakes?</div>
+        <h3 class="sub" style="margin-top:1rem">Common Mistakes</h3>
+        <div class="warn">Don't say "China" or "Japan" as monolithic — specify dynasty, class, faction.</div>
+        <div class="warn">Don't confuse Qianlong (1793 letter) with Daoguang (Opium War).</div>
+        <div class="warn">Don't conflate First Opium War (1839–42) with Second (1856–60).</div>
+        <div class="warn">Don't forget readings as evidence — required for top scores.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 1 READINGS -->
+<div class="section" id="u1-readings">
+  <div class="section-header sh-u1"><span class="sicon">📖</span><h2>Unit 1 — Readings Summary</h2></div>
+  <div class="section-body">
+    <details class="ra"><summary><span class="unit-label ul1">U1</span> Stranger in the Shogun's City (Tsuneno)</summary>
+    <div class="rb"><ul>
+      <li>Tsuneno, a temple daughter from rural Japan, flees to Edo in fall 1839. Illustrates Tokugawa social structure, gender norms, and urban life.</li>
+      <li>First married at age 12 (1816); had THREE failed marriages; ~50% of first marriages ended in divorce — functioned as a "safety valve."</li>
+      <li>Pawned her trousseau (padded silk robes, hairpins = her status/identity) to fund her escape — a "little betrayal" that could never be undone.</li>
+      <li>Had to bypass the Sekikawa Barrier checkpoint. Arrival in Edo was harsh: no money, no prospects, threatened with maidservant work.</li>
+      <li>Tenpō Famine (1833–37): backdrop — families indenture children to brothels; worst famine of the Edo period.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Illustrates the mibunsei status system, Edo urban geography, and the reality of samurai vs. commoner life. Contrasts with Katsu Kokichi's male experience of the same social world.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul1">U1</span> Qing Primary Source (T'an-ch'eng / Wang Fuzhi)</summary>
+    <div class="rb"><ul>
+      <li><strong>Pao-chia system:</strong> households registered in groups of 10 for mutual surveillance and tax collection.</li>
+      <li>Gentry used 6 deception types to avoid taxes; pao-lan (proxy remittance) shifted burden to the poor.</li>
+      <li>P'u Sung-ling's "The Fighting Cricket": trivial imperial demands for cricket fighting ruined entire households.</li>
+      <li><strong>Wang Fuzhi (1619–92):</strong> Ming loyalist; developed early Chinese nationalism — Chinese and Manchus should live separately. Later inspired Liang Qichao and Mao Zedong.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Illustrates Qing governance structures, pao-chia surveillance, Han–Manchu ethnic tension, and the collapse of the Ming.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul1">U1</span> Chosŏn Primary Source (Sirhak)</summary>
+    <div class="rb"><ul>
+      <li><strong>Sirhak (Practical Learning):</strong> Korean reformist scholars who proposed land reform and modernization — mostly ignored by the state.</li>
+      <li>Yu Hyŏngwŏn: "limited-field system" — private property capped at 100 myo; excess redistributed.</li>
+      <li><strong>Pak Chega:</strong> "Northern Learning" — Korea should imitate Qing China despite viewing Manchus as "barbarians." Chinese loom 2–5× more efficient; cotton gin 20× more efficient.</li>
+      <li>Women's rights DECLINED as Korea conformed more closely to Chinese Confucian patterns (especially in inheritance).</li>
+      <li>Failure to reform → Tonghak Rebellion (1894–95).</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Joseon social hierarchy (yangban / yangmin / cheonmin / nobi), the well-field system ideal, and factionalism.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul1">U1</span> Dai Viet Primary Source + Musui's Story + Dream of the Red Chamber</summary>
+    <div class="rb"><ul>
+      <li><strong>Nguyen Thi Du:</strong> disguised as a boy, placed FIRST in the metropolitan civil service exam; later became exam censor. Shows exceptional but constrained female intellectual mobility.</li>
+      <li>Gia Dinh region: valued righteousness over wealth; worshipped female spirits; Vietnamese created their own script (chữ Nôm).</li>
+      <li><strong>Katsu Kokichi (Musui's Story):</strong> low-ranking samurai; repeatedly failed to get an official post; dealt swords, performed incantations, managed community disputes. Voluntarily entered a cage his brother built. Shows the gap between samurai ideals and reality.</li>
+      <li><strong>Dream of the Red Chamber:</strong> rejected divine stone reborn as mortal; "debt of tears"; Zhen Shi-yin loses everything and achieves spiritual awakening via the "Won-Done Song" — illustrates Qing elite culture and the examination system's social role.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Ming/Qing influence on Dai Viet, Mac Dang Dung's dynasty, Gia Long's unification. Katsu illustrates the mibunsei in practice. Red Chamber shows Qing elite culture and Neo-Confucian tensions.</div></div></details>
+  </div>
+</div>
+
+<!-- UNIT 1 TERMS -->
+<div class="section" id="u1-terms">
+  <div class="section-header sh-u1"><span class="sicon">🔑</span><h2>Unit 1 — Key Terms (Exam ID List)</h2></div>
+  <div class="section-body">
+    <table class="term-table"><thead><tr><th>TERM</th><th>WHO/WHAT · WHERE/WHEN · SIGNIFICANCE</th><th></th></tr></thead><tbody>
+      <tr><td class="term-name">Chinese Writing System</td><td class="term-def">Logographic script shared across East Asia as the prestige literary language. Its adoption by Japan, Korea, and Vietnam was the primary mechanism of Confucian cultural diffusion — all could read classical Chinese even with different spoken languages.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Three Teachings (Sanjiao)</td><td class="term-def">Confucianism, Buddhism, and Daoism coexisting in East Asia. Neo-Confucianism (Song dynasty, Zhu Xi) synthesized all three and became the state ideology for civil service exams across China, Korea, Japan, and Vietnam.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Buddhism</td><td class="term-def">Indian religion spread via Silk Road to China, then Korea, Japan, Vietnam. Integrated into Tokugawa life through temple registration systems. The term ukiyo originally meant Buddhist "world of sorrow" before chonin repurposed it secularly.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Neo-Confucianism</td><td class="term-def">Song dynasty synthesis of Confucian ethics with Buddhist/Daoist cosmology (key thinker: Zhu Xi, 1130–1200). Official state ideology for civil service exams in China, Korea, Japan, and Vietnam. Justified social hierarchies and gender norms throughout all three course units.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Toyotomi Hideyoshi</td><td class="term-def">Second of Japan's "three unifiers" (1536–1598). United Japan after Nobunaga's assassination. Launched the Imjin War (1592–98) invading Korea in a failed attempt to conquer China. His failure opened the door for Tokugawa Ieyasu and indirectly enabled the Manchu rise.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Daimyo</td><td class="term-def">Feudal lords controlling domains of 10,000+ koku in Japan. Three Tokugawa types: Fudai (loyal "house" lords near Edo), Tozama ("outside" former enemies kept far away), Shinpan (Tokugawa collateral relatives). Controlled via sankin-kotai — the system's central stabilizing mechanism.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Edo</td><td class="term-def">Tokugawa capital (modern Tokyo); ~1 million residents by 1700, one of the world's largest preindustrial cities. Headquarters of the shogunate; destination of Tsuneno's escape; center of chonin culture (ukiyo-e, kabuki, Yoshiwara pleasure district).</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Manchus</td><td class="term-def">Jurchen people from northeastern China who overthrew the Ming dynasty in 1644 and founded the Qing. Ethnically distinct from Han Chinese; required Han men to wear the queue (shaved forehead + braid). Used the banner system for military organization. Their conquest drove Wang Fuzhi's anti-Manchu nationalism.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">The Qianlong Emperor</td><td class="term-def">Qing emperor (r. 1735–1796). Peak of Qing territorial expansion AND beginning of decline. Issued the 1793 letter to George III rejecting all British trade demands. Prof. Harrison's revisionist argument: Qianlong was strategically aware of British expansion — not simply arrogant — and secretly deployed coastal defenses afterward.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Kisaeng</td><td class="term-def">Korean female entertainers of low social status who served yangban elites — performed music, dance, poetry; sometimes worked as sex workers. Illustrates how gender norms were tied to class in Joseon: only women of "debased" status performed these roles; respectable women were subject to chastity norms.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Jianmin ("Debased People")</td><td class="term-def">Qing China legal category for people with low/debased status — performers, sex workers, slaves, hereditary servants — distinct from commoners (liangmin). Women of jian status were NOT subject to the same chastity (zhenjie) norms governing commoner women, revealing that Qing gender norms were fundamentally class-based.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Yoshiwara</td><td class="term-def">Licensed pleasure district in Edo — walled, moated, state-regulated. Contained yujo ("women of pleasure"), oiran (top-ranking courtesans), and geisha. Center of chonin bohemian culture and ukiyo-e subjects. Shows how the mibunsei status system controlled sexuality and social order. Katsu Kokichi's carousing here led to his being caged by his brother.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">The Imjin War</td><td class="term-def">Japanese invasion of Korea (1592–1598) by Toyotomi Hideyoshi, attempting to conquer China via Korea. The Ming intervened at enormous cost; both exhausted afterward. The power vacuum allowed Manchu Jurchen tribes to consolidate — directly causing the eventual Ming-Qing transition (1644). Triggered Sirhak reform proposals in Joseon.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">King T'aejo</td><td class="term-def">Founded Joseon dynasty (r. 1392–1398) after Confucian reformers expelled the last Koryŏ king. Became a Ming tributary; built a Chinese-style palace in Hanyang (Seoul). Set the template for 500 years of Neo-Confucian governance under yangban dominance.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">King Sejong</td><td class="term-def">Joseon king (r. 1418–1450). Created the "Hall of Worthies" academy (Chiphyŏnjŏn) which invented the hangul phonetic alphabet — making literacy accessible beyond the yangban elite. Regarded as Korea's greatest king. Hangul's creation shows the tension between Korean cultural identity and Chinese cultural dominance.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">Katsu Kokichi</td><td class="term-def">Low-ranking Tokugawa samurai (1802–1850) and author of the autobiography Musui's Story. Repeatedly failed to obtain a government post; survived by dealing swords, performing incantations, and mediating community disputes. Voluntarily accepted a cage his brother built for his dissolute behavior. Father of Katsu Kaishu. Illustrates the gap between samurai ideals and reality.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">The Gentry (Shenshi)</td><td class="term-def">China's educated elite class who passed civil service exams and dominated local governance. Unlike Joseon's yangban, gentry status was officially exam-based (not formally hereditary), allowing more theoretical social mobility. Their response to the Taiping Rebellion (Ye Kunhou, Zuo Zongtang, Li Hongzhang) reshaped Qing governance in the 19th century.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">The Samurai</td><td class="term-def">Warrior-retainer class in Japan; hereditary elite stratum with legal privileges (right to carry swords) during the Edo period. In practice, many were impoverished bureaucrats like Katsu Kokichi. Formally abolished after the Meiji Restoration (1868), triggering the Satsuma Rebellion (1877). Their abolition is a key event in Japan's modernization.</td><td><span class="unit-label ul1">U1</span></td></tr>
+      <tr><td class="term-name">The Yangban</td><td class="term-def">Korean aristocratic class ("two branches": civil and military officials) in Joseon. Controlled landholding and civil service exams in an essentially hereditary manner — unlike China's nominally merit-based gentry. Dominated Joseon politics through factional competition. Sirhak reformers criticized their land monopolies. Their power explains why reform proposals were consistently ignored.</td><td><span class="unit-label ul1">U1</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- UNIT 1 QA -->
+<div class="section" id="u1-qa">
+  <div class="section-header sh-u1"><span class="sicon">✅</span><h2>Unit 1 — Key Questions (Essay-Ready)</h2></div>
+  <div class="section-body">
+    <div class="qa-block u1">
+      <div class="qa-q">Q: How did Tokugawa Ieyasu restore social and political stability in Japan during the 17th century?</div>
+      <div class="qa-a">Tokugawa Ieyasu defeated rival lords at the Battle of Sekigahara (1600) and received the title of shogun in 1603, establishing a centralized military government (bakufu) that would last 265 years. He consolidated power through four interlocking mechanisms: the kokudaka land survey measured each domain's rice output to determine lord rankings; the sankin-kotai system required daimyo to spend alternating years in Edo, keeping them financially drained; the mibunsei status hierarchy fixed social roles from samurai to outcaste; and daimyo were classified as Fudai (loyal), Tozama (former enemies), or Shinpan (relatives) to prevent dangerous coalitions. The readings illustrate this system in practice: Katsu Kokichi's Musui's Story shows how even a low-ranking samurai was bound by surveillance and status obligations, while Tsuneno's escape reveals how the Sekikawa Barrier checkpoints enforced geographic control over ordinary subjects. However, stability came at a cost — the rigid hierarchy produced frustration, poverty among samurai, and a pressure system that eventually exploded when the Tenpō Famine and Western pressure destabilized the whole edifice in the 19th century.</div>
+    </div>
+    <div class="qa-block u1">
+      <div class="qa-q">Q: What was the basic structure of Joseon government, and how was it similar to/different from Chinese empires?</div>
+      <div class="qa-a">The Joseon dynasty (1392–1910) was modeled extensively on Ming China: it adopted Chinese-style civil service examinations based on Neo-Confucian texts, organized government around the Six Ministries, built Chinese-style palaces, and accepted Ming suzerainty as a tributary state — King T'aejo established this relationship from the dynasty's founding. However, Joseon differed in critical ways: the monarchy was relatively weak compared to powerful yangban aristocratic factions, and yangban status was essentially hereditary — creating a closed elite unlike China's nominally exam-based gentry. Joseon also had a larger slave population (nobi — perhaps 350,000 in the 15th century), a subdivided social hierarchy, and intense factional struggles among yangban groups that paralyzed governance, as seen in the Eastern-Western faction conflict that contributed to Joseon's failure to prepare for the Imjin War (1592). The Sirhak reading illustrates this paradox: reformers like Yu Hyŏngwŏn and Pak Chega accurately diagnosed Joseon's problems but were consistently ignored precisely because the yangban who controlled the state had no interest in redistribution. The Joseon case demonstrates how Chinese institutions could be adopted while being transformed by local power structures and aristocratic interests.</div>
+    </div>
+    <div class="qa-block u1">
+      <div class="qa-q">Q: What commonalities and differences existed in gender dynamics across Qing China, Joseon, and Tokugawa Japan?</div>
+      <div class="qa-a">All three societies organized gender expectations primarily around social status rather than applying uniform norms to all women — what was expected of a "woman" depended on whether she was elite or commoner, Han or Manchu, samurai or merchant. All three relegated female entertainers and sex workers to a distinct lower legal category — Qing China's jianmin ("debased people"), Japan's Yoshiwara oiran and geisha, and Korea's kisaeng — who were exempt from the chastity norms governing "respectable" women. Key differences emerged at the elite level: Qing China placed the greatest emphasis on female chastity (zhenjie), building memorial arches for "chaste widows" and creating elaborate legal codes around women's virtue; Tokugawa Japan's class system meant commoner women could engage in commercial and agricultural labor inappropriate for samurai-class women like Tsuneno; and in Joseon, conforming more closely to Chinese Confucian models actually reduced Korean women's traditional rights, especially in inheritance. The contrast between Tsuneno (who exercised real agency in escaping three marriages despite brutal consequences) and the idealized Qing "chaste widow" illustrates how different social structures produced different gendered experiences even within a shared Confucian framework. Ultimately, all three societies used gender norms as tools of the status system — women's sexuality and mobility were regulated primarily to manage property, lineage, and social hierarchy.</div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 2 READINGS -->
+<div class="section" id="u2-readings">
+  <div class="section-header sh-u2"><span class="sicon">📖</span><h2>Unit 2 — Readings Summary</h2></div>
+  <div class="section-body">
+    <details class="ra"><summary><span class="unit-label ul2">U2</span> Qianlong's Mandate to King George III (1793)</summary>
+    <div class="rb"><ul>
+      <li>Rejected ALL British requests: permanent envoy, new ports, reduced tariffs, Christian missionary activity.</li>
+      <li>Famous declaration: China "possesses all things in prolific abundance and has no use for your country's manufactures."</li>
+      <li><strong>Prof. Harrison's revisionist argument:</strong> Qianlong was NOT ignorant — he knew Britain had conquered Bengal and feared trading bases as military footholds. He secretly deployed coastal defenses at Zhoushan and Macao AFTER the embassy.</li>
+      <li>The "arrogant China" narrative was constructed in 1928 by anti-Qing Chinese historians and in the West to justify the Opium Wars.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> The Macartney Embassy and the Canton System. Harrison's revisionism is essential for nuanced essay writing.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul2">U2</span> Rise &amp; Fall of the Canton Trade System + First Opium War</summary>
+    <div class="rb"><ul>
+      <li>Three hubs: Macau (Portuguese, 1557), Canton (1700–1842), Hong Kong (British from 1842). Profit margins: 400–500% per voyage.</li>
+      <li>Cohong guild managed trade; foreigners restricted to "factories" (hongs) on the riverbank — all-male community. Pidgin English: blended Portuguese, English, Malay, Chinese syntax.</li>
+      <li><strong>Opium War root cause:</strong> British spending 3.6M lbs silver/year on tea; Bengal opium was the counter-commodity to reverse the drain. By 1839: 40,000 chests/year, 10M smokers, 2M addicts.</li>
+      <li><strong>Lin Zexu</strong> ("Lin the Blue Sky") confiscated and burned 20,000+ chests of British opium in Canton (1839) → war.</li>
+      <li><strong>Treaty of Nanjing (1842):</strong> $21M indemnity, Hong Kong ceded, 5 treaty ports, extraterritoriality, low tariffs, most-favored-nation clause. Beginning of "century of humiliation" (1842–1997).</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Central Unit 2 event. Directly leads to Taiping Rebellion, Meiji Restoration, and French colonization of Vietnam.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul2">U2</span> Fleeing the Long Hairs (Ye Kunhou) + Tiny Insect (Zhang Daye)</summary>
+    <div class="rb"><ul>
+      <li><strong>Ye Kunhou</strong> (50-year-old official, Anqing): fled when Taipings arrived 1853; organized militia from exile; only 1 in 100 of the older generation survived. Paradox: rebellion enabled his family's rise through military service.</li>
+      <li><strong>Zhang Daye</strong> (civilian, Shaoxing, born 1854): "Long Hairs" (Taiping) AND "Short Hairs" (local bandits) both terrorized civilians — no clear moral distinction. Entire clan of hundreds → 3 male survivors 30 years later.</li>
+      <li>Zhang's survival depended entirely on servant loyalty (Lu Sanyi, Wenjing, Ah Zhang) — yet servants received no reward or proper burial. Class exploitation persisted through crisis.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Ye Kunhou = Taiping Case Study 1. Both illustrate why the rebellion reshaped Qing power toward regional Han armies (Zeng Guofan, Zuo Zongtang, Li Hongzhang).</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul2">U2</span> Great Hanoi Rat Hunt (French Vietnam) + Iwakura Mission</summary>
+    <div class="rb"><ul>
+      <li>France's motivation: compete with Britain for the China trade; find a "back door" via the Red River. Francis Garnier (1873) and Henri Rivière (1883) invaded Tonkin without authorization; both killed by Black Flag pirates.</li>
+      <li>Colonial economy: opium monopoly = 1/3 of colonial revenue by 1900; corvée labor (ironic: caused the French Revolution!) built roads and railways.</li>
+      <li>"Paris of the East": Hanoi had electric trams and macadamized roads by 1902 — built on exploited labor. Opium, alcohol, salt monopolies funded this infrastructure.</li>
+      <li><strong>Iwakura Mission (1871–73):</strong> Kume Kunitake observed European power was recent (post-1800); Japan could catch up. Korea Question debate: Saigō (war) vs. Ōkubo (reform first). Ōkubo won; Saigō led Satsuma Rebellion (1877) and died.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Treaty of Saigon (1862), Patenotre Treaty (1884), French Indochina Union (1887). Iwakura Mission → Meiji Constitution (1889).</div></div></details>
+  </div>
+</div>
+
+<!-- UNIT 2 TERMS -->
+<div class="section" id="u2-terms">
+  <div class="section-header sh-u2"><span class="sicon">🔑</span><h2>Unit 2 — Key Terms (Exam ID List)</h2></div>
+  <div class="section-body">
+    <table class="term-table"><thead><tr><th>TERM</th><th>WHO/WHAT · WHERE/WHEN · SIGNIFICANCE</th><th></th></tr></thead><tbody>
+      <tr><td class="term-name">Matteo Ricci</td><td class="term-def">Jesuit missionary (1552–1610). Reached Ming Beijing in 1601; taught European cartography and science to court officials; translated Confucian texts into Latin; produced the Kunyu Wanguo Quantu world map (1602). His strategy of cultural accommodation — adopting Chinese dress, learning classical Chinese — became the model for Jesuit work in East Asia.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Alexandre de Rhodes</td><td class="term-def">French Jesuit missionary in Vietnam (1591–1660). Created quốc ngữ — the romanized script for Vietnamese, still used today. His reports on Vietnam's natural riches attracted French Catholic missionary interest that eventually led to colonization via the MEP. Both his linguistic legacy and his role in triggering colonization are significant.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Missions Étrangères de Paris</td><td class="term-def">Société des Missions-Étrangères de Paris (MEP), founded 1658. French Catholic foreign mission society replacing the Jesuits in Southeast Asia. Missionaries repeatedly persecuted by Nguyen rulers; their execution gave France its pretext to attack Danang (1858) and begin colonizing Cochinchina. Key link between religious missions and imperial conquest.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">British East India Company</td><td class="term-def">BEIC, founded 1600. World's most powerful trading company; governed Bengal from 1757. Monopolized British China trade; bought 23M lbs of Chinese tea annually. Introduced Bengal opium to China to reverse the silver drain — directly triggering the Opium War. Dissolved 1874 after the 1857 Indian Rebellion.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Sugita Genpaku</td><td class="term-def">Japanese rangaku scholar (1733–1817). Translated the Dutch anatomy textbook Tafel Anatomia via cadaver dissection — published as Kaitai Shinsho (1774). Demonstrated Dutch science's superiority over Chinese medicine through direct empirical verification. Symbol of Japan's intellectual preparation for rapid Meiji modernization.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Dutch Learning (Rangaku)</td><td class="term-def">Studying and translating Dutch texts in Japan (1720–mid-1800s). Shogun Yoshimune reversed the foreign book ban in 1720. Rangaku advanced Japanese geography, astronomy, medicine, and military science. Created the intellectual foundation that made rapid Meiji modernization possible — unlike China, Japan had scholars already familiar with Western science when Perry arrived.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Canton System</td><td class="term-def">Qing trade system (1700–1842, restricted to Canton after 1757): all foreign trade managed through the Cohong merchant guild and the Hoppo (customs superintendent). Foreigners lived in "factories" (hongs) on the riverbank, banned from bringing families or learning Chinese. Its restrictiveness led Britain to seek the alternative solution of opium. Ended by the Treaty of Nanjing (1842).</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Motoori Norinaga</td><td class="term-def">Japanese nativist scholar (1730–1801). Argued Japan's unique "national spirit" (yamato-damashii) was corrupted by Chinese (Confucian/Buddhist) influence. His "National Learning" (kokugaku) movement idealized a pure Japanese identity centered on the imperial institution — direct intellectual precursor to Meiji-era nationalism and the Meiji Restoration.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Lin Zexu</td><td class="term-def">Qing Imperial Commissioner (1785–1850), known as "Lin the Blue Sky" for his integrity. Sent to Canton in 1839 to end the opium trade; confiscated and destroyed 20,000+ chests of British opium. His actions triggered the First Opium War; he was exiled to Xinjiang after China's defeat. Celebrated as a patriot and modernizer today — a tragic figure who did the right thing at the wrong historical moment.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Dai Viet</td><td class="term-def">Traditional name for the Vietnamese state from the 10th century. Became "Viet Nam" under Gia Long (1802) and "Dai Nam" under Minh Mang (1838). Internal division (Trinh north/Nguyen south, 1627–1802) weakened the state. Illustrates how non-Chinese states adopted Chinese institutions while defending independence — and how internal weakness invited colonization.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Gia Long</td><td class="term-def">Nguyen Phuc Anh; founded the unified Nguyen dynasty (r. 1802–1820). Defeated the Tay Son rebellion with French missionary Pigneau de Behaine's assistance. Renamed the state "Viet Nam"; created a new legal code modeled on the Qing code. His reliance on French assistance gave France the foothold it later used to justify colonization.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Minh Mang</td><td class="term-def">Nguyen emperor (r. 1820–1841). Renamed Vietnam "Dai Nam"; centralized administration; banned Catholicism and executed missionaries. His anti-Catholic persecution gave France its pretext for military intervention in 1858. After learning of China's Opium War defeat (1842), he reportedly died in despair — recognizing Vietnam's vulnerability to the same Western power.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Opium War</td><td class="term-def">First Opium War (1839–1842) between Britain and Qing China. Caused by Britain's silver drain (buying tea with silver; using Bengal opium to reverse the flow) and Lin Zexu's destruction of British opium stocks. British naval superiority (especially steamships) proved decisive. Treaty of Nanjing (1842) = China's first "unequal treaty." Marks the start of the "century of humiliation."</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Treaty of Nanjing</td><td class="term-def">1842 treaty ending the First Opium War. China ceded Hong Kong; paid $21M indemnity; opened 5 treaty ports (Canton, Fuzhou, Ningbo, Xiamen, Shanghai); granted extraterritoriality; accepted low fixed tariffs and most-favored-nation clauses. First of China's "unequal treaties." Symbolizes the start of the "century of humiliation" — ending only with Hong Kong's return in 1997.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Commodore Perry</td><td class="term-def">US Navy Commodore Matthew Perry (1794–1858). Led the "Black Ships" expedition to Japan (1853) on behalf of President Fillmore — to open Japanese ports as coaling stations. The Shogun (not the Emperor) signed the Treaty of Kanagawa (1854), then the Treaty of Amity and Commerce (1858). Perry's arrival catalyzed Japan's domestic political crisis and ultimately the Meiji Restoration.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Meiji Restoration</td><td class="term-def">1868 overthrow of the Tokugawa Shogunate by young samurai from Satsuma and Chōshū. Nominal restoration of power to Emperor Meiji. Rapidly transformed Japan: abolished samurai class, conscript army, Western-style industries, Meiji Constitution (1889), Imperial Rescript on Education (1890). Asia's first industrialized imperial power — defeated China (1895) and Russia (1905).</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The First Sino-Japanese War</td><td class="term-def">1894–1895 war between Qing China and Meiji Japan triggered by the Donghak Rebellion in Korea. Japan defeated China's Beiyang Fleet and Army. Treaty of Shimonoseki (1895): China recognized Korean independence, ceded Taiwan, paid 200M tael indemnity. Proved Japan had succeeded in modernizing while China had not. Catalyzed China's reform movements (Hundred Days of Reform, 1898).</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Kapsin Coup</td><td class="term-def">1884 failed 3-day coup in Seoul by Japanese-backed progressive reformers. King Gojong requested Qing intervention; Yuan Shikai evicted the rebels. Led to the Treaty of Tianjin (1885): both China and Japan withdrew troops but agreed to notify each other before sending troops again — setting the terms for the 1894 Sino-Japanese War. Korea became a proxy battleground for Chinese-Japanese competition.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">Queen Min</td><td class="term-def">Queen consort of King Gojong of Joseon (1851–1895). Real political power after forcing the Daewongun into retirement (1874). Sought Chinese, then Russian support against Japan. Assassinated by Japanese agents in her palace (October 1895) — an atrocity that enraged Korean public opinion and accelerated Korean nationalism against Japanese intervention.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Daewongun Prince</td><td class="term-def">Father of King Gojong; regent 1864–1873. Strict isolationist: led brutal Catholic purges (1866), successfully repelled the French flotilla, burned the American USS General Sherman. Forced into retirement by Gojong and Queen Min (1874). Represents the "isolationist" option for resisting Western pressure — briefly effective but ultimately unsustainable.</td><td><span class="unit-label ul2">U2</span></td></tr>
+      <tr><td class="term-name">The Patenotre Treaty</td><td class="term-def">1884 French-Vietnamese treaty dividing Vietnam into French protectorates: Tonkin (north) and Annam (south), alongside existing colony of Cochinchina. Named after Jules Patenotre. Ended Vietnam's tributary relationship with the Qing. Completed French colonization of Vietnam (formalized as French Indochina Union, 1887) — reversing a thousand years of Vietnamese sovereignty.</td><td><span class="unit-label ul2">U2</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- UNIT 2 QA -->
+<div class="section" id="u2-qa">
+  <div class="section-header sh-u2"><span class="sicon">✅</span><h2>Unit 2 — Key Questions (Essay-Ready)</h2></div>
+  <div class="section-body">
+    <div class="qa-block u2">
+      <div class="qa-q">Q: What caused the Opium Wars, and what were the outcomes?</div>
+      <div class="qa-a">The First Opium War (1839–42) arose from a structural trade imbalance: Britain was spending millions of pounds of silver annually on Chinese tea, silk, and porcelain but selling little China wanted, creating a massive silver drain that the British East India Company solved by introducing Bengal opium into China. By 1839, 40,000 chests flowed annually into China with approximately 10 million smokers and 2 million addicts, and up to 30% of local Qing officials addicted; when Emperor Daoguang appointed Commissioner Lin Zexu, who confiscated and burned 20,000+ chests of British opium in Canton, Britain declared war. China's defeat was rapid: British steamships bypassed coastal fortifications entirely, and the Treaty of Nanjing (1842) forced China to pay a $21M indemnity, cede Hong Kong, open five treaty ports, accept extraterritoriality, and accept most-favored-nation clauses that fundamentally undermined Chinese sovereignty. The war is viewed in China as the beginning of the "century of humiliation" — a period ending only with Hong Kong's return in 1997 — and it also fatally weakened the Qing, contributing directly to the Taiping Rebellion and convincing reformers like Sun Yat-sen that the dynasty could not survive without fundamental transformation.</div>
+    </div>
+    <div class="qa-block u2">
+      <div class="qa-q">Q: How did US intervention in Japan compare with British intervention in China?</div>
+      <div class="qa-a">Both British intervention in China and America's "opening" of Japan followed similar patterns — forcing East Asian states to accept unequal trade terms through superior military technology — producing structurally similar "unequal treaties" with extraterritoriality, fixed low tariffs, and most-favored-nation clauses. The key difference lay in purpose and context: Britain's intervention was explicitly commercial (reversing the silver drain through opium), while America's 1853 Perry mission was primarily strategic — seeking coaling stations on the route to Shanghai and protecting shipwrecked sailors. The crucial divergence was the aftermath: while China's defeat triggered the Taiping Rebellion and a century of further encroachments, Japan's samurai reformers used the threat as a catalyst — the Iwakura Mission (1871–73) studied Western institutions systematically, and the Meiji Restoration built a Western-style military and industrial economy that defeated China in 1895 and Russia in 1905. The contrast highlights how the same external shock can produce radically different responses depending on a state's internal political capacity for centralized reform: Japan's feudal structure was paradoxically more capable of rapid transformation than China's vast imperial bureaucracy.</div>
+    </div>
+    <div class="qa-block u2">
+      <div class="qa-q">Q: What caused the Taiping Rebellion, and how did it change the Qing empire?</div>
+      <div class="qa-a">The Taiping Rebellion (1850–64) arose from a convergence of structural Qing weaknesses and the personal charisma of Hong Xiuquan, a Hakka man who, after multiple civil service exam failures, became convinced he was Jesus Christ's younger brother during a visionary illness. The structural conditions were long-building: population tripled to 450 million causing land scarcity; the Opium War defeat drained silver and humiliated the government; and persistent Manchu-Han ethnic tensions simmered beneath the Confucian surface. Hong's "God Worshippers Society" fused Protestant Christian millenarianism with fierce anti-Manchu nationalism, attracting the rural poor and displaced soldiers — their 1853 armada of 20,000 boats and 500,000 people sweeping down the Yangzi River illustrates the movement's extraordinary scale. The rebellion's political consequences were transformative: the Qing banner army proved completely incapable, forcing the court to rely on regional Han gentry who raised private armies — figures like Ye Kunhou's network and Li Hongzhang who gained autonomous military power that Beijing could never fully reclaim. As the Ye family case shows, the crisis paradoxically created opportunities for ambitious gentry, while Zhang Daye's memoir reveals the devastating civilian toll — his clan of hundreds reduced to three survivors — that makes this one of the 19th century's deadliest conflicts.</div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 3 READINGS -->
+<div class="section" id="u3-readings">
+  <div class="section-header sh-u3"><span class="sicon">📖</span><h2>Unit 3 — Readings Summary</h2></div>
+  <div class="section-body">
+    <details class="ra"><summary><span class="unit-label ul3">U3</span> Sun Yat-sen's Reform Proposal (1894) + Liang Qichao's US Trip (1903)</summary>
+    <div class="rb"><ul>
+      <li><strong>Sun Yat-sen (1894):</strong> presented reform ideas to Li Hongzhang — rejected as a Cantonese outsider without civil service exam credentials. "Four Basics": develop human talent, utilize land, maximize efficiency of objects, allow free circulation of goods. China failed because of entrenched ideas and systemic obstruction. Rejection → radicalization → Revolutionary Alliance (Tokyo, 1905).</li>
+      <li><strong>Liang Qichao (1903):</strong> amazed by American scale (skyscrapers, industrial trusts controlling 80% of US capital) but horrified by contradictions: slum poverty, lynching of Black Americans ("Are Blacks alone not people?").</li>
+      <li>Liang's key conclusion: Chinese are "clansmen not citizens" — clan/family loyalty prevents national cohesion. Immediate democracy would be "national suicide." China needs 20–50 years of autocratic rule (like Cromwell or Shang Yang) first.</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Why Qing reform failed; the reformist (Kang/Liang) vs. revolutionary (Sun) debate; the Hundred Days of Reform aftermath.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul3">U3</span> Fukuzawa Yukichi (1875) + Imperial Rescript on Education (1890)</summary>
+    <div class="rb"><ul>
+      <li><strong>Fukuzawa:</strong> Three stages of civilization: Savagery → Barbarism (Japan, China, Turkey) → Civilization (Western Europe, US). Civilization = "not individual knowledge but the spirit of entire nations." Japan NOT behind the West in private morality — only behind in "intelligence" (science, commerce). Most urgent task: close the intelligence gap through education. Later coined "datsu-a" ("throw off Asia").</li>
+      <li><strong>Imperial Rescript on Education (1890):</strong> not a law but an imperial instruction mimicking sacred texts. Required to be read aloud at ceremonies; students bowed to the Emperor's portrait. Core innovation: <strong>kokutai</strong> — the Emperor as source of national virtue; loyalty + filial piety to the throne = moral life. Origins in Zhu Xi's Neo-Confucian village compacts — repurposed community virtues for STATE loyalty.</li>
+      <li>Inoue Tetsujirō's commentary added Social Darwinism: Japan surrounded by enemies (India, Korea, Vietnam already colonized); subjects must value lives "lightly as dust."</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Intellectual foundation of Meiji modernization. Lost Names shows the Rescript's daily impact on Korean children under dōka policy.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul3">U3</span> Lost Names (Richard E. Kim)</summary>
+    <div class="rb"><ul>
+      <li><strong>Ch. 1 (1933):</strong> Family flees Korea for Manchuria; father (a known resistance patriot) arrested and beaten at the border by a <em>Korean collaborator detective</em> and Japanese Military Police.</li>
+      <li><strong>Ch. 2 (1938):</strong> Returns to Korea; narrator attends Japanese school with military drills, mandatory bowing toward Tokyo, forced singing of songs celebrating the Rape of Nanking. "Danny Boy" incident: slapped by a Japanese teacher for singing an English song; Korean teacher fights back physically and is arrested.</li>
+      <li><strong>Liberation (Aug 15, 1945):</strong> Grandfather retrieves hidden Korean flag from a wall cavity; Japanese Shinto priest hides in family's shelter — narrator's act of Christian mercy. Father's guilt: "we let the country be sold down the river." "Mere survival will not become the only goal of your generation."</li>
+      <li><strong>Title:</strong> "Lost Names" = names forcibly taken away — Japan's dōka policy required Koreans to adopt Japanese names (sōshi-kaimei).</li>
+    </ul>
+    <div class="connect"><strong>Connects to slides:</strong> Dōka policy, Colonial Rule period, March First Movement aftermath. The Korean collaborator detective shows the complexity of collaboration vs. resistance.</div></div></details>
+
+    <details class="ra"><summary><span class="unit-label ul3">U3</span> Under the Mushroom Cloud (Dr. Hida) + To Live (Yu Hua) + Ho Chi Minh + Grave of the Fireflies</summary>
+    <div class="rb"><ul>
+      <li><strong>Dr. Hida (Hiroshima):</strong> Immediate effects — skin "like ragged cloth," iron bed frames bent by the blast, intestines forced out by pressure. "Atomic disease" (radiation sickness): initial apparent recovery → sudden high fever → bleeding → hair loss → death. Long-term: keloids, leukemia, chromosome abnormalities. "Keloid of the heart" — psychological destruction of social bonds.</li>
+      <li><strong>To Live (Yu Hua):</strong> Fugui loses his family land gambling; becomes a tenant farmer on his former estate; forcibly conscripted by Nationalist troops; witnesses 100,000 soldiers dying in the snow; freed by the Communist Liberation Army. Irony: Long Er (new landlord) is executed as "despotic landlord" under Communist land reform — Fugui would have been killed if he hadn't lost his wealth.</li>
+      <li><strong>Ho Chi Minh (1945 Declaration):</strong> Modeled on US and French Declarations — strategic use of colonizers' own values. 80 years of French abuses listed. Asserted Vietnam "wrested independence from the Japanese, NOT the French." Peace requires US withdrawal and recognition of Vietnam's national sovereignty.</li>
+      <li><strong>Grave of the Fireflies (1988 film):</strong> Seita and Setsuko orphaned by US firebombing of Kobe; both die from starvation. Shows Japanese civilians as war victims — complicates the perpetrator/victim binary.</li>
+    </ul>
+    <div class="connect"><strong>Dr. Hida</strong> + <strong>Grave of the Fireflies</strong> connect to atomic bomb debate and Japan's post-war reconstruction. <strong>To Live</strong> illustrates Chinese Civil War and Communist land reform. <strong>Ho Chi Minh</strong> links to the Viet Minh, Dien Bien Phu (1954), and Geneva Conference.</div></div></details>
+  </div>
+</div>
+
+<!-- UNIT 3 TERMS -->
+<div class="section" id="u3-terms">
+  <div class="section-header sh-u3"><span class="sicon">🔑</span><h2>Unit 3 — Key Terms (Likely Exam Additions)</h2></div>
+  <div class="section-body">
+    <div class="tip">The official exam ID list covers Units 1 &amp; 2. These Unit 3 terms are the most likely additions based on lectures and readings — study them for the short answer questions too.</div>
+    <table class="term-table"><thead><tr><th>TERM</th><th>WHO/WHAT · WHERE/WHEN · SIGNIFICANCE</th><th></th></tr></thead><tbody>
+      <tr><td class="term-name">Sun Yat-sen</td><td class="term-def">Chinese revolutionary and "Father of the Nation" (1866–1925). British-educated physician; rejected by Li Hongzhang (1894). Founded Revolutionary Alliance (Tongmeng Hui) in Tokyo (1905). Three People's Principles: Minzu (nationalism), Minquan (democracy), Minsheng (people's livelihood). Led the Republic of China after the Wuchang Uprising (1911); founded the Guomindang.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Wuchang Uprising (1911)</td><td class="term-def">Accidental bomb explosion at a rebel factory in Wuchang, Hubei, triggered a New Army mutiny against the Qing (October 9–10, 1911). A cascade of provincial secessions followed; the Qing Dynasty was overthrown; the Republic of China established. Yuan Shikai became president. The "accidental" nature shows how fatally weak the Qing had become — one small trigger brought down the entire edifice.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Liang Qichao</td><td class="term-def">Chinese reformer and journalist (1873–1929). Fled China after the Hundred Days of Reform failed (1898); in exile in Japan he translated Social Darwinist and nationalist ideas into Chinese. His 1903 US observations concluded China wasn't ready for democracy. Advised Vietnamese nationalist Phan Boi Chau — showing how Chinese intellectual life shaped pan-Asian nationalism.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Hundred Days of Reform (1898)</td><td class="term-def">June–September 1898: Emperor Guangxu, influenced by Kang Youwei and Liang Qichao, issued edicts reforming education, exams, bureaucracy, and promoting science. Empress Dowager Cixi staged a coup, placed the emperor under house arrest, and reversed the reforms; six reformers executed. Proved the Qing was incapable of internal reform, pushing Sun Yat-sen's generation toward revolution.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Dōka (Assimilation)</td><td class="term-def">Japanese colonial policy ("same transformation") requiring Koreans (and Taiwanese) to become "loyal Japanese subjects": speak Japanese, adopt Japanese names (sōshi-kaimei), worship at Shinto shrines, bow toward the Imperial Palace in Tokyo. Lost Names illustrates its daily violence through mandatory military drills, Japanese-language education, and the prohibition of Korean cultural expression.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">March First Movement (1919)</td><td class="term-def">Korean nationwide independence protests (March 1, 1919), inspired by Wilson's "self-determination" at Versailles. Students, Ch'ŏndogyo, Christians, and Buddhists collaborated. Japan cracked down brutally (7,000+ killed, 46,000+ arrested). Led Japan to shift to "Cultural Rule." Korea's founding national resistance moment — still commemorated as Independence Movement Day (Samiljeol).</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">May Fourth Movement (1919)</td><td class="term-def">Chinese student protests (May 4, 1919) against the Treaty of Versailles awarding German holdings in Shandong to Japan. ~3,000 students marched in Beijing. Grew into the "New Culture Movement" promoting democracy, science, vernacular Chinese, and rejection of Confucianism. Radicalized a generation who founded the CCP in 1921. Together with the Korean March First Movement, shows the limits of Wilsonian self-determination for colonized peoples.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Chinese Communist Party (CCP)</td><td class="term-def">Founded July 1921 in Shanghai by Chen Duxiu and Li Dazhao with Comintern support; Mao Zedong among 13 original delegates. Adapted Marxism to a peasant society. Survived the Long March (1934–35). Won the Civil War; Mao Zedong proclaimed the PRC October 1, 1949. Its fusion of communist ideology with Chinese nationalism explains its success where Soviet-style urban proletarian strategy would have failed.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Long March (1934–35)</td><td class="term-def">Communist retreat from Guomindang encirclement in Jiangxi. ~100,000 began; ~10,000 survived to reach Shaanxi. Mao Zedong emerged as undisputed CCP leader. The CCP's central founding myth — demonstrating revolutionary sacrifice and the legitimacy of the communist cause. Shows how military defeat can be transformed into ideological victory.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Mukden Incident (1931)</td><td class="term-def">Japanese army officer Ishihara Kanji engineered an explosion on the South Manchuria Railway at Mukden (September 1931) and blamed it on Chinese saboteurs. Used as pretext to occupy all of Manchuria and create puppet state Manchukuo under Puyi. Proved the Japanese army now operated completely outside civilian or imperial control — beginning Japan's 15-year war in China.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Nanjing Massacre (1937)</td><td class="term-def">Japanese army killed 40,000–300,000+ Chinese civilians and POWs in Nanjing (then China's capital) over six weeks, December 1937–January 1938. Mass rape and mass execution of surrendered soldiers. Documented in soldier Azuma Shiro's diary (cited in lectures). Most contentious issue in China-Japan relations today. Symbol of Japanese wartime atrocity and the breakdown of military discipline.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Kokutai</td><td class="term-def">Japanese "national polity" — the concept that Japan's unique national essence was embodied in the divine emperor and unbroken imperial line. Introduced in the Meiji Constitution (1889) by Ito Hirobumi. Central to the Imperial Rescript on Education (1890) and wartime mobilization ideology — used to demand subjects value lives "lightly as dust." Lost Names shows kokutai ideology imposed on Korean colonial subjects.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Meiji Constitution (1889)</td><td class="term-def">Western-style constitution drafted by Ito Hirobumi, modeled on the Prussian (not American) constitution. Divided power among Privy Council, Cabinet, Diet (legislature), and military general staff. Emperor's sovereignty embodied kokutai. A fatal flaw: allowed the military to act independently of civilian oversight — exploited by the Mukden Incident plotters and wartime militarists.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Ho Chi Minh</td><td class="term-def">Vietnamese Communist revolutionary leader (1890–1969). Born Nguyễn Sinh Cung. Founded Vietnamese Communist Party (1930) and Viet Minh (1941). Declared independence on September 2, 1945, modeled on the US Declaration. Led wars against France (1945–54) and the US (1955–75). Quote: "Nothing is more precious than independence and freedom." His fusion of communism and nationalism made Vietnam's resistance uniquely powerful.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Viet Minh</td><td class="term-def">Việt Nam Độc Lập Đồng Minh Hội ("League for the Independence of Vietnam"). Founded by Ho Chi Minh in Cao Bang (1941). Communist-nationalist united front combining anti-Japanese and anti-French resistance. Giap built the People's Army from the Viet Minh. Applied three-stage guerrilla strategy — defeated France at Dien Bien Phu (1954). Showed that "people's war" could defeat technologically superior colonial armies.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Geneva Conference (1954)</td><td class="term-def">International conference ending the First Indochina War after France's defeat at Dien Bien Phu. Divided Vietnam at the 17th parallel into the Communist DRV (north) and the US-backed State of Vietnam (south). Zhou Enlai (China) brokered terms over the DRV's objections — China's strategic interests took priority over Vietnamese reunification. Set up the conditions for US military escalation (the Vietnam War).</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">MacArthur's Occupation of Japan</td><td class="term-def">General MacArthur led SCAP (Supreme Commander for Allied Powers), 1945–52. Key reforms: pacifist constitution (1947, Article 9 renounced war), land reform, dissolution of zaibatsu, Tokyo War Crimes Tribunals. "Reverse Course" from 1947 reversed many reforms as Cold War priorities shifted — Japan became America's primary anti-communist Pacific ally. Shaped Japan's post-war "economic miracle" and pacifist identity.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Phan Boi Chau</td><td class="term-def">Vietnamese nationalist (1867–1940). Founded the Duy Tan Hoi (1904); launched the "Dong Du" (Study East) movement sending Vietnamese students to Japan. Met Liang Qichao in Tokyo; Liang published his "History of the Loss of Vietnam" (1905). Expelled from Japan by French diplomatic pressure (1907); arrested in Shanghai (1925). Illustrates the pan-Asian nationalist network linking China, Japan, Korea, and Vietnam.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">Grave of the Fireflies</td><td class="term-def">1988 Studio Ghibli film (dir. Isao Takahata). Set in Kobe during US WWII firebombing raids. Teenage Seita and young Setsuko orphaned when their mother dies from bomb injuries; both ultimately die from starvation. Significance: presents Japanese civilians as war victims — not only perpetrators. Paired with Dr. Hida's Hiroshima testimony to illustrate the full human cost of Japan's defeat.</td><td><span class="unit-label ul3">U3</span></td></tr>
+      <tr><td class="term-name">The Shanghai Massacre (1927)</td><td class="term-def">April 12, 1927: Chiang Kai-shek's Guomindang forces attacked Communist Party headquarters and labor unions in Shanghai, killing hundreds. Ended the first United Front between the GMD and CCP. Survivors Mao Zedong and Zhu De retreated to rural Jiangxi — shifting CCP strategy from urban proletarian to rural peasant revolution. Decisive turning point in the Chinese Civil War.</td><td><span class="unit-label ul3">U3</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- UNIT 3 QA -->
+<div class="section" id="u3-qa">
+  <div class="section-header sh-u3"><span class="sicon">✅</span><h2>Unit 3 — Key Questions (Essay-Ready)</h2></div>
+  <div class="section-body">
+    <div class="qa-block u3">
+      <div class="qa-q">Q: What is nationalism, and who founded the first nationalist organizations in China and Korea?</div>
+      <div class="qa-a">Nationalism is the modern political ideology holding the "nation" — defined by shared ethnicity, language, history, or culture — as the primary unit of political loyalty and the basis for sovereign statehood; it is distinctly modern because it requires mass literacy, vernacular print media, and social mobility to spread. In China, Sun Yat-sen founded the Revolutionary Alliance (Tongmeng Hui) in Tokyo in 1905, building on earlier societies with an explicit anti-Manchu platform organized around his Three People's Principles: Minzu (ethnic nationalism), Minquan (democracy), and Minsheng (people's livelihood). In Korea, Philip Jaesohn (Seo Jae-pil) founded the Independence Association (Tongnip hyŏphoe) in 1896 after the Sino-Japanese War ended Chinese suzerainty, advocating Korean independence and self-strengthening through the vernacular Tongnip Sinmun newspaper. The near-simultaneous emergence of nationalism in both countries reflected common regional trends: military humiliation (China's defeat in 1895, Korea's annexation in 1910), Social Darwinist ideas spread through vernacular newspapers (Liang Qichao's writings were translated into Korean), and the "Wilsonian moment" of the 1919 Versailles Conference. Both the Chinese May Fourth Movement and the Korean March First Movement discovered that Wilson's "self-determination" applied only to European peoples, catalyzing turns toward more radical anti-imperialist strategies.</div>
+    </div>
+    <div class="qa-block u3">
+      <div class="qa-q">Q: What changes did colonial rule bring in Vietnam and Korea, and how did people respond?</div>
+      <div class="qa-a">Colonial rule in both French Vietnam and Japanese Korea simultaneously built physical infrastructure and destroyed indigenous political autonomy: roads, railways, schools, and hospitals were constructed while native governance, cultural expression, and economic autonomy were dismantled. In Korea, Japan's Government General from 1910 implemented the Land Survey Ordinance (transferring ~40% of farmland to the state), banned Korean-language newspapers, and pursued dōka — requiring Koreans to speak Japanese, adopt Japanese names, and worship at Shinto shrines; Lost Names illustrates how a colonial school forced children to bow toward Tokyo, sing songs celebrating the Rape of Nanking, and report their own fathers as "criminals." In Vietnam, France created state monopolies on opium, alcohol, and salt generating one-third of colonial revenue, used corvée labor to build infrastructure, and divided the country into three separate administrative zones specifically to "wreck national unity" — a grievance listed first in Ho Chi Minh's 1945 Declaration. Indigenous responses spanned a wide spectrum: from active collaboration (Korean interpreters, Vietnamese compradors) through reformist petitioning to armed resistance (Korea's Righteous Armies, Ho's Viet Minh). The limits of agency were severe — the narrator's father in Lost Names was repeatedly arrested and beaten; even moderate reformers like Phan Boi Chau ended up imprisoned — which ultimately drove both countries toward communist-nationalist revolutionary strategies.</div>
+    </div>
+    <div class="qa-block u3">
+      <div class="qa-q">Q: Why did people turn to communism in China and Vietnam during the early 20th century?</div>
+      <div class="qa-a">Communism appealed in both China and Vietnam because it offered an analysis of national weakness that went beyond anti-foreignism to address class exploitation and agrarian poverty — and because it came with Soviet organizational support and an anti-imperialist international network that neither liberal constitutionalism nor traditional nationalism provided. In China, the failure of the Republic under Yuan Shikai and subsequent warlord fragmentation convinced intellectuals like Chen Duxiu and Li Dazhao (CCP founders, 1921) that neither liberal democracy nor Confucian restoration could address China's problems; Mao Zedong's critical innovation was adapting Marxism to an overwhelmingly peasant society — his Long March (1934–35) demonstrated that rural guerrilla warfare, not urban proletarian uprising, was the revolutionary path. In Vietnam, Ho Chi Minh arrived at communism through direct experience of French colonial racism in Paris: after co-writing a petition to Woodrow Wilson in 1919 that was completely ignored, he joined the French Communist Party, studied in Moscow, and by 1930 founded the Vietnamese Communist Party in Hong Kong. Communism succeeded in Vietnam because it fused national liberation (independence from France) with social liberation (land reform for peasants) — the "dual task" Giap describes in his military writings. Both cases show that communism won adherents where it operated as a practical vehicle for national self-determination in the context of imperialism, not as an abstract ideology.</div>
+    </div>
+    <div class="qa-block u3">
+      <div class="qa-q">Q: How did surrender, occupation, and reconstruction shape Japan after World War 2?</div>
+      <div class="qa-a">Japan's surrender on August 15, 1945 — announced by Emperor Hirohito's first-ever public radio broadcast — produced an extraordinary rupture: a society trained by the Imperial Rescript on Education to value lives "lightly as dust" for the nation now had to rebuild under foreign military occupation. General MacArthur's SCAP implemented sweeping reforms: a new pacifist constitution (1947) renouncing war in Article 9 and establishing parliamentary democracy; land reform redistributing farmland from landlords to tenants (directly reversing the pattern in To Live where landlords were executed under Communist reform); dissolution of zaibatsu industrial combines; and Tokyo War Crimes Tribunals convicting seven leaders to death. The atomic bombings of Hiroshima and Nagasaki — documented in Dr. Hida's testimony with descriptions of skin hanging "like ragged cloth" and the "keloid of the heart" psychological trauma — killed approximately 200,000 people and created a distinct Japanese anti-nuclear pacifist identity that Article 9 reflects. However, the occupation's "Reverse Course" from 1947 reversed many progressive reforms as Cold War priorities shifted: purged officials were reinstated, communists were expelled, and Japan was pressured to rearm — effectively becoming America's primary anti-communist Pacific ally, a status formalized when MacArthur departed for Korea in 1950. Lost Names and Grave of the Fireflies together capture the era's human paradox: Korea's liberation from Japanese colonialism led immediately to division between competing superpowers, while Japan's catastrophic defeat paradoxically produced the conditions for democratic transformation.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section" id="timeline">
+  <div class="section-header sh-gold"><span class="sicon">📅</span><h2>Master Timeline</h2></div>
+  <div class="section-body">
+    <div class="timeline">
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1392</div><div class="tl-event">Joseon Dynasty founded (King T'aejo)</div><div class="tl-sig">Ming tributary; Neo-Confucian state; yangban dominance; Six Ministries adopted.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1418–50</div><div class="tl-event">King Sejong reigns; hangul alphabet created</div><div class="tl-sig">Hangul makes literacy accessible beyond yangban elite. Korea's greatest king.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1557</div><div class="tl-event">Portuguese lease Macau</div><div class="tl-sig">First sustained European commercial foothold in China. Jesuits (Matteo Ricci) arrive via Macau (1601).</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1592–98</div><div class="tl-event">Imjin War (Japan invades Korea)</div><div class="tl-sig">Hideyoshi fails; both Ming and Joseon exhausted; Manchu Jurchen tribes consolidate power in the vacuum.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1600–03</div><div class="tl-event">Battle of Sekigahara; Tokugawa shogunate established</div><div class="tl-sig">Ieyasu becomes shogun (1603). 265 years of Edo period stability begin.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1644</div><div class="tl-event">Ming falls; Qing (Manchu) dynasty begins</div><div class="tl-sig">Manchus seize Beijing. Han men required to wear the queue. Wang Fuzhi's anti-Manchu nationalism emerges.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1658</div><div class="tl-event">Missions Étrangères de Paris (MEP) founded</div><div class="tl-sig">French Catholic mission society. MEP missionaries' future persecution in Vietnam will become France's pretext for colonization.</div></div>
+      <div class="tl-item u1"><div class="tl-dot"></div><div class="tl-date">1661–1722</div><div class="tl-event">Kangxi Emperor reigns</div><div class="tl-sig">Longest-reigning Chinese emperor; massive Qing territorial expansion; Canton trade opens.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1720</div><div class="tl-event">Japan lifts foreign book ban → Rangaku begins</div><div class="tl-sig">Sugita Genpaku's anatomy translation (1774). Japan builds Western scientific knowledge under sakoku.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1735–96</div><div class="tl-event">Qianlong Emperor reigns</div><div class="tl-sig">Peak of Qing power AND beginning of decline. Trade restricted to Canton (1757). Macartney Embassy fails (1793).</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1793</div><div class="tl-event">Macartney Embassy; Qianlong's letter to George III</div><div class="tl-sig">Rejects all British requests. "China possesses all things." Harrison: Qianlong was strategically aware — secretly fortified coastal defenses afterward.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1802</div><div class="tl-event">Gia Long unifies Vietnam → Nguyen dynasty</div><div class="tl-sig">Defeats Tay Son rebels with French missionary help; renames state "Viet Nam." French foothold established.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1820–41</div><div class="tl-event">Minh Mang reigns; bans Catholicism</div><div class="tl-sig">Renames Vietnam "Dai Nam"; executes missionaries — gives France its pretext. Learns of Opium War (1842) before his death.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1833–37</div><div class="tl-event">Tenpō Famine (Japan)</div><div class="tl-sig">Backdrop to Tsuneno's escape story. Worst Edo famine; families indenture children; political instability grows.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1839–42</div><div class="tl-event">First Opium War; Treaty of Nanjing</div><div class="tl-sig">Lin Zexu destroys opium → war → China defeated. Treaty of Nanjing: 5 ports, Hong Kong, extraterritoriality, $21M indemnity. "Century of humiliation" begins.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1850–64</div><div class="tl-event">Taiping Rebellion</div><div class="tl-sig">Hong Xiuquan; 20–30M dead. Reshapes Qing power toward regional Han armies (Zeng Guofan, Zuo Zongtang, Li Hongzhang). Ye Kunhou and Zhang Daye illustrate elite and civilian impact.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1853–58</div><div class="tl-event">Commodore Perry arrives; Japan's unequal treaties</div><div class="tl-sig">Treaty of Kanagawa (1854) + Treaty of Amity and Commerce (1858). Same unequal-treaty template as China. Delegitimizes the bakufu.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1858–62</div><div class="tl-event">France conquers Cochinchina; Treaty of Saigon</div><div class="tl-sig">France attacks Danang (1858) using MEP missionaries' execution as pretext. Treaty of Saigon (1862) = first 3 Vietnamese provinces lost.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1868</div><div class="tl-event">Meiji Restoration</div><div class="tl-sig">Shogunate overthrown by Satsuma/Chōshū samurai. Emperor Meiji restored. Rapid industrialization begins. Fukuzawa Yukichi: Japan must reach "civilization."</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1871–73</div><div class="tl-event">Iwakura Mission</div><div class="tl-sig">Japan's leaders study the West. Korea Question: Saigō (war) vs. Ōkubo (reform first). Ōkubo wins; Saigō leads Satsuma Rebellion (1877) and dies.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1875–76</div><div class="tl-event">Fukuzawa's Theory of Civilization; Japan-Korea Treaty of Amity</div><div class="tl-sig">Fukuzawa defines Japan as "semideveloped." Japan uses the same unequal-treaty model on Korea that was used on Japan (1854).</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1884–87</div><div class="tl-event">Kapsin Coup; Sino-French War; Patenotre Treaty; French Indochina formed</div><div class="tl-sig">Kapsin Coup fails (1884) → Treaty of Tianjin sets conditions for 1894 war. Sino-French War: France defeats Qing; Patenotre Treaty (1884); French Indochina Union (1887).</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1889–90</div><div class="tl-event">Meiji Constitution; Imperial Rescript on Education</div><div class="tl-sig">Prussian-model constitution with kokutai; Rescript repurposes Confucian village ethics for state loyalty. Drives wartime mobilization ideology.</div></div>
+      <div class="tl-item u2"><div class="tl-dot"></div><div class="tl-date">1893–95</div><div class="tl-event">Donghak Rebellion → First Sino-Japanese War → Treaty of Shimonoseki</div><div class="tl-sig">Japan crushes Qing. Shimonoseki (1895): Taiwan ceded, Korea "independent," 200M tael. Catalyzes China's reform movements. Queen Min assassinated (Oct 1895).</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1894</div><div class="tl-event">Sun Yat-sen rejected by Li Hongzhang</div><div class="tl-sig">Sun becomes a revolutionary. Founded Revolutionary Alliance in Tokyo (1905).</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1898–1900</div><div class="tl-event">Hundred Days of Reform fails; Boxer Rebellion</div><div class="tl-sig">Cixi's coup proves Qing cannot reform internally. Boxer Rebellion (1900): 8-nation invasion; 450M tael indemnity. Qing on borrowed time.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1905</div><div class="tl-event">Japan defeats Russia; civil service exams abolished; Revolutionary Alliance founded in Tokyo</div><div class="tl-sig">Asian state defeats European power. Qing ends 1,300-year-old exam system. Sun unites Chinese revolutionaries in Tokyo.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1910</div><div class="tl-event">Japan annexes Korea; dōka policy begins</div><div class="tl-sig">GGK established; Land Survey Ordinance; military rule; assimilation. Lost Names is set in this period (1933–1945).</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1911</div><div class="tl-event">Wuchang Uprising; Republic of China</div><div class="tl-sig">Accidental explosion → New Army mutiny → Qing overthrown. 2,000 years of imperial rule ends. Yuan Shikai becomes president.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1919</div><div class="tl-event">March First Movement (Korea) + May Fourth Movement (China)</div><div class="tl-sig">"Wilsonian moment" — both discover self-determination doesn't apply to them. Radicalizes both; May Fourth sparks CCP founding (1921).</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1921–27</div><div class="tl-event">CCP founded; Shanghai Massacre</div><div class="tl-sig">CCP (1921) with Comintern support. Chiang Kai-shek massacres communists in Shanghai (1927). CCP retreats to rural Jiangxi.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1930–31</div><div class="tl-event">Vietnamese Communist Party; Mukden Incident</div><div class="tl-sig">Ho Chi Minh founds VCP in Hong Kong (1930). Mukden Incident (1931): Japan occupies Manchuria; civilian government loses control of the army.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1934–35</div><div class="tl-event">The Long March</div><div class="tl-sig">CCP flees Jiangxi; ~100,000 → ~10,000 survivors. Mao emerges as undisputed leader. CCP's founding myth of revolutionary sacrifice.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1937</div><div class="tl-event">Second Sino-Japanese War; Nanjing Massacre</div><div class="tl-sig">Marco Polo Bridge Incident (July 7). Nanjing Massacre (Dec 1937–Jan 1938): 40,000–300,000+ killed. Full-scale war across China.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1941</div><div class="tl-event">Viet Minh founded; Pacific War begins</div><div class="tl-sig">Ho Chi Minh founds Viet Minh in Cao Bang. Japan attacks Pearl Harbor (Dec 7). Japan already in Indochina under Vichy arrangement.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">Aug 1945</div><div class="tl-event">Atomic bombs; Japan surrenders; Korea liberated; Ho's Declaration</div><div class="tl-sig">Hiroshima (Aug 6), Nagasaki (Aug 9); Soviet Union declares war. Hirohito surrenders Aug 15. Korea liberated. Ho Chi Minh's Declaration (Sept 2). Dr. Hida's testimony documents Hiroshima aftermath.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1945–52</div><div class="tl-event">MacArthur's Occupation of Japan</div><div class="tl-sig">New constitution, land reform, zaibatsu dissolution, war crimes trials. "Reverse Course" (1947) reinstates purged officials as Cold War priorities dominate.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1945–49</div><div class="tl-event">Chinese Civil War; PRC founded</div><div class="tl-sig">GMD vs. CCP. To Live excerpt set here. Mao proclaims People's Republic (Oct 1, 1949). GMD retreats to Taiwan.</div></div>
+      <div class="tl-item u3"><div class="tl-dot"></div><div class="tl-date">1954</div><div class="tl-event">Dien Bien Phu; Geneva Conference</div><div class="tl-sig">Giap defeats French. Geneva divides Vietnam at 17th parallel. Zhou Enlai brokers terms over DRV's objections. US begins supporting South Vietnam.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="section" id="flashcards">
+  <div class="section-header sh-gold"><span class="sicon">🃏</span><h2>ID Flashcards — Study Mode</h2></div>
+  <div class="section-body">
+    <div class="fc-filter-bar">
+      <button class="fc-filter all active" onclick="setFilter('all')">ALL</button>
+      <button class="fc-filter u1" onclick="setFilter('u1')">Unit 1</button>
+      <button class="fc-filter u2" onclick="setFilter('u2')">Unit 2</button>
+      <button class="fc-filter u3" onclick="setFilter('u3')">Unit 3</button>
+    </div>
+    <div id="flashcard-arena">
+      <div class="fc-card" id="fc-main" onclick="flipCard()">
+        <span id="fc-known-badge" class="known-badge" style="display:none"></span>
+        <div id="fc-front">
+          <div class="fc-term" id="fc-term-text">Loading...</div>
+          <div class="fc-hint">click to reveal answer</div>
+        </div>
+        <div class="fc-answer" id="fc-back">
+          <div class="fc-term-shown" id="fc-term-back"></div>
+          <div class="fc-divider"></div>
+          <div class="fc-when" id="fc-when"></div>
+          <div class="fc-who" id="fc-who"></div>
+          <div class="fc-why" id="fc-why"></div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn btn-red" onclick="markCard(false)">✗ Still Learning</button>
+        <button class="btn btn-green" onclick="markCard(true)">✓ Got It</button>
+        <button class="btn btn-dim" onclick="nextCard()">Skip →</button>
+        <span class="fc-progress" id="fc-progress"></span>
+        <span class="known-counter" id="known-counter"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRACTICE TESTS -->
+<div class="section" id="practice">
+  <div class="section-header sh-green"><span class="sicon">📝</span><h2>Practice Tests (5 Tests)</h2></div>
+  <div class="section-body">
+    <div class="test-tabs" id="test-tabs"></div>
+    <div id="test-score-bar"></div>
+    <div id="test-container"></div>
+    <div style="margin-top:1rem" id="test-submit-area"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const CARDS=[
+{unit:'u1',term:'Chinese Writing System',when:'Ancient China; spread across East Asia',who:'Logographic script used as prestige literary language across Japan, Korea, Vietnam. All could read classical Chinese despite different spoken languages.',why:'Primary mechanism of Confucian cultural diffusion across East Asia. Explains how state ideology, exam systems, and legal codes spread from China to neighboring states.'},
+{unit:'u1',term:'Three Teachings (Sanjiao)',when:'Han dynasty onward; dominant through early modern period',who:'Confucianism, Buddhism, and Daoism coexisting and blending. Neo-Confucianism (Song dynasty, Zhu Xi) synthesized all three.',why:'Formed the civil service exam curriculum across China, Korea, Japan, and Vietnam. Justified social hierarchies and gender norms throughout all three course units.'},
+{unit:'u1',term:'Neo-Confucianism',when:'Song dynasty (960–1279) onward; state ideology through early modern East Asia',who:'Synthesis of Confucian ethics (filial piety, loyalty) with Buddhist/Daoist cosmology. Key thinker: Zhu Xi (1130–1200).',why:'Official state ideology for civil service exams in all four East Asian states. The Imperial Rescript on Education (1890) repurposed Zhu Xi\'s village compacts for Japanese state nationalism.'},
+{unit:'u1',term:'Toyotomi Hideyoshi',when:'Japan, 1536–1598; Imjin War 1592–98',who:'Second of Japan\'s "three unifiers." United Japan after Nobunaga\'s assassination; launched failed invasion of Korea.',why:'His death without stable succession opened the way for Tokugawa Ieyasu. The Imjin War exhausted both Ming and Joseon, creating conditions for the Manchu rise to power.'},
+{unit:'u1',term:'Daimyo',when:'Feudal Japan; controlled during Edo period (1603–1868)',who:'Feudal lords controlling domains (han) of 10,000+ koku. Three Tokugawa types: Fudai (loyal), Tozama (outside enemies), Shinpan (relatives).',why:'Tokugawa system controlled daimyo through sankin-kotai and strategic placement. Their weakness when the bakufu crumbled allowed the Meiji Restoration\'s success.'},
+{unit:'u1',term:'Edo',when:'Tokugawa capital from 1603; ~1 million residents by 1700',who:'Modern Tokyo. Headquarters of the shogunate. Destination of Tsuneno\'s escape in 1839.',why:'Center of chonin culture (ukiyo-e, kabuki, Yoshiwara). Extreme political power concentration here made capturing it critical to the Meiji Restoration.'},
+{unit:'u1',term:'Manchus',when:'17th century; conquered China in 1644; ruled as Qing until 1912',who:'Jurchen people from northeastern China. Ethnically distinct from Han Chinese. Required Han men to wear the queue (shaved forehead + braid).',why:'Their conquest created the ethnic tension Wang Fuzhi wrote about. Han-Manchu relations were a constant undercurrent in Qing politics — fueling the anti-Manchu nationalism of Sun Yat-sen\'s 1911 revolution.'},
+{unit:'u1',term:'The Qianlong Emperor',when:'r. 1735–1796; peak AND beginning of Qing decline',who:'Qing emperor overseeing peak of territorial expansion. Issued 1793 letter to George III rejecting all British trade demands. Collected Western clocks and telescopes.',why:'Prof. Harrison\'s revisionist argument — that Qianlong was strategically aware, not arrogant — is essential for nuanced essays about why Qing "failed" to engage with the West.'},
+{unit:'u1',term:'Kisaeng',when:'Joseon Korea (1392–1910)',who:'Korean female entertainers of low social status serving yangban elites — performed music, dance, poetry; sometimes worked as sex workers.',why:'Illustrates how gender norms were tied to social class. Only women of "debased" status performed these roles; respectable women were subject to Confucian chastity norms.'},
+{unit:'u1',term:'Jianmin (Debased People)',when:'Qing China; formal legal category',who:'People with low/debased legal status — performers, sex workers, slaves, hereditary servants — outside the normal commoner (liangmin) hierarchy.',why:'Women of jian status were NOT subject to the same chastity norms governing commoner women. Reveals that Qing gender norms were fundamentally class-based, not universal moral standards.'},
+{unit:'u1',term:'Yoshiwara',when:'Edo period Japan (1603–1868); in Edo',who:'Licensed pleasure district — walled, moated, state-regulated. Contained yujo, oiran (top courtesans), and geisha. Center of chonin bohemian culture.',why:'Shows how the mibunsei status system controlled sexuality and social order. Katsu Kokichi\'s carousing here contributed to his being caged by his brother.'},
+{unit:'u1',term:'The Imjin War',when:'1592–1598; Korea and Japan',who:'Japanese invasion of Korea by Toyotomi Hideyoshi, attempting to conquer China via Korea. Ming intervened and saved Joseon.',why:'Exhausted both Ming and Japan; power vacuum allowed Manchu Jurchen tribes to consolidate — directly causing the eventual Ming-Qing transition (1644). Triggered Sirhak reform proposals in Joseon.'},
+{unit:'u1',term:'King T\'aejo',when:'r. 1392–1398; founder of Joseon dynasty, Korea',who:'Founded Joseon dynasty after Confucian reformers expelled the last Koryŏ king. Became a Ming tributary; built Chinese-style palace in Hanyang (Seoul).',why:'Set the template for 500 years of Joseon governance: Neo-Confucian ideology, Ming tribute relationship, yangban dominance. His founding decisions explain both Joseon\'s stability and its inability to reform.'},
+{unit:'u1',term:'King Sejong',when:'r. 1418–1450; Joseon Korea',who:'Created the "Hall of Worthies" academy which invented the hangul phonetic alphabet. Also oversaw scientific and agricultural innovation.',why:'Hangul made literacy accessible beyond the yangban, creating a foundation for Korean vernacular culture. Shows the tension between Korean cultural identity and Chinese cultural dominance — a tension that persists into the colonial era.'},
+{unit:'u1',term:'Katsu Kokichi',when:'Edo period Japan; 1802–1850',who:'Low-ranking samurai and author of the autobiography Musui\'s Story. Repeatedly failed to get a government post; survived by dealing swords, performing incantations, mediating disputes. Caged by his brother for dissolute behavior.',why:'Perfect illustration that samurai ideals (bushido) rarely matched reality. Shows the mibunsei status system from the inside — both its constraints and the resourcefulness individuals needed to navigate it.'},
+{unit:'u1',term:'The Gentry (Shenshi)',when:'Qing China and earlier dynasties',who:'China\'s educated elite who passed civil service exams and dominated local governance. Unlike Joseon\'s yangban, not formally hereditary — exam performance was the official criterion.',why:'Their response to the Taiping Rebellion (Ye Kunhou, Zuo Zongtang, Li Hongzhang) reshaped Qing governance. The distinction between China\'s exam-based gentry and Korea\'s hereditary yangban is a key comparative point.'},
+{unit:'u1',term:'The Samurai',when:'Medieval Japan; hereditary status group in Edo period (1603–1868)',who:'Warrior-retainer class; hereditary elite with legal privileges (right to carry swords). Many were impoverished bureaucrats by the 18th century.',why:'Their formal abolition after the Meiji Restoration (1868) triggered the Satsuma Rebellion (1877). Katsu Kokichi shows how the gap between ideals and reality built up systemic pressure that eventually toppled the whole Tokugawa order.'},
+{unit:'u1',term:'The Yangban',when:'Joseon dynasty (1392–1910); Korea',who:'Korean aristocratic class ("two branches": civil and military officials). Controlled landholding and civil service exams in an essentially hereditary manner.',why:'Unlike China\'s nominally merit-based gentry, yangban status was hereditary — creating a closed oligarchy. Their land monopolies that Sirhak reformers criticized, and their factionalism that crippled governance, are central to understanding Joseon\'s political failures.'},
+{unit:'u2',term:'Matteo Ricci',when:'Ming China; reached Beijing in 1601',who:'Jesuit missionary. Taught European cartography and science to Ming court officials; translated Confucian texts into Latin; produced the Kunyu Wanguo Quantu world map (1602).',why:'Model for Jesuit cultural accommodation strategy. His science introduced European knowledge to the Chinese court; his approach set the terms for later Jesuit-Qing intellectual exchange.'},
+{unit:'u2',term:'Alexandre de Rhodes',when:'Vietnam; active 1620s–1640s',who:'French Jesuit missionary. Created quốc ngữ — the romanized script for Vietnamese, still used today. Sent reports on Vietnam\'s riches back to France.',why:'His romanized script has profound long-term consequences for Vietnamese literacy. His reports attracted French Catholic missionary interest that eventually led to colonization — both his linguistic legacy AND his role in triggering imperialism are significant.'},
+{unit:'u2',term:'Missions Étrangères de Paris',when:'Founded 1658; active in Vietnam through 19th century',who:'French Catholic foreign mission society (MEP) replacing Jesuits in Southeast Asia. Missionaries repeatedly persecuted by Nguyen rulers.',why:'MEP missionaries\' execution gave France its pretext for attacking Danang (1858) and beginning colonization of Cochinchina. Key illustration of how religious missions and imperial conquest were entangled.'},
+{unit:'u2',term:'British East India Company',when:'Founded 1600; dominant 18th–19th century',who:'BEIC: world\'s most powerful trading company; governed Bengal from 1757. Monopolized British China trade. Introduced Bengal opium to China to reverse the silver drain.',why:'The opium trade it pioneered triggered the Opium War (1839–42) — the pivotal event of Unit 2. Illustrates how state power and private commercial interests blurred in 19th-century imperialism.'},
+{unit:'u2',term:'Sugita Genpaku',when:'Japan, 1733–1817; Edo period',who:'Japanese rangaku scholar. Translated the Dutch anatomy textbook Tafel Anatomia via cadaver dissection — published as Kaitai Shinsho (1774).',why:'Demonstrated Dutch science\'s superiority over Chinese medicine through direct empirical verification. Symbol of Japan\'s intellectual preparation for rapid Meiji modernization — unlike China, Japan had scholars already familiar with Western science when Perry arrived.'},
+{unit:'u2',term:'Dutch Learning (Rangaku)',when:'Japan, 1720 – mid-1800s',who:'Study and translation of Dutch texts in Japan after Shogun Yoshimune reversed the foreign book ban in 1720. Advanced Japanese geography, astronomy, medicine, and military science.',why:'Created the intellectual foundation that made rapid Meiji modernization possible. Explains why Japan could respond to Perry\'s 1853 arrival with strategic modernization rather than simple resistance or submission.'},
+{unit:'u2',term:'The Canton System',when:'Qing China, 1700–1842 (restricted to Canton after 1757)',who:'Qing trade system: all foreign trade through the Cohong guild and Hoppo superintendent. Foreigners lived in "factories" (hongs), banned from bringing families or learning Chinese.',why:'Its restrictiveness led Britain to seek the alternative of opium. Its collapse after the Opium War (Treaty of Nanjing, 1842) marks the beginning of the "century of humiliation."'},
+{unit:'u2',term:'Motoori Norinaga',when:'Japan, 1730–1801; Edo period',who:'Japanese nativist scholar. Argued Japan\'s unique "national spirit" (yamato-damashii) was corrupted by Chinese influence. Leader of National Learning (kokugaku) movement.',why:'Direct intellectual precursor to Meiji-era nationalism and the idealization of the imperial institution. His ideas fed into the movement to restore the Emperor — the intellectual groundwork for the Meiji Restoration.'},
+{unit:'u2',term:'Lin Zexu',when:'China, 1839; Canton',who:'Qing Imperial Commissioner ("Lin the Blue Sky"). Sent to Canton in 1839 to end opium trade. Confiscated and destroyed 20,000+ chests of British opium.',why:'His actions triggered the First Opium War. Despite his patriotic intent, his destruction of British property provided Britain\'s legal pretext for war. Exiled to Xinjiang after China\'s defeat; celebrated as a patriot and modernizer in China today.'},
+{unit:'u2',term:'Dai Viet',when:'Vietnamese state from ~10th century; multiple name changes through 1838',who:'Traditional name for Vietnam. Became "Viet Nam" under Gia Long (1802) and "Dai Nam" under Minh Mang (1838). Internal division (Trinh north/Nguyen south, 1627–1802) weakened the state.',why:'Illustrates how non-Chinese states adopted Chinese institutions while defending independence — and how internal weakness invited colonization. The state\'s name changes reflect shifting political identities that persist into Ho Chi Minh\'s era.'},
+{unit:'u2',term:'Gia Long',when:'Vietnam; r. 1802–1820',who:'Nguyen Phuc Anh. Founded unified Nguyen dynasty after defeating the Tay Son rebellion with French missionary Pigneau de Behaine\'s help. Renamed state "Viet Nam"; created Qing-modeled legal code.',why:'His reliance on French assistance gave France the foothold it later used to justify colonization. Ironically, his success in unifying Vietnam created the unified state France could then target for colonization.'},
+{unit:'u2',term:'Minh Mang',when:'Vietnam; r. 1820–1841',who:'Nguyen emperor. Renamed Vietnam "Dai Nam"; centralized administration; banned Catholicism; executed Vietnamese and European Christians.',why:'His anti-Catholic persecution directly provided France\'s justification for military intervention in 1858. After learning of the Opium War (1842), he reportedly died in despair — recognizing Vietnam\'s vulnerability to the same Western power.'},
+{unit:'u2',term:'The Opium War',when:'First Opium War, 1839–1842; China-Britain',who:'War caused by Britain\'s trade deficit (buying tea with silver; using Bengal opium to reverse the drain) and Lin Zexu\'s destruction of British opium stocks in Canton.',why:'China\'s defeat and the resulting Treaty of Nanjing (1842) marks the start of the "century of humiliation." It demonstrated Qing military weakness, triggered the Taiping Rebellion, and forced Japan to reckon with Western power.'},
+{unit:'u2',term:'The Treaty of Nanjing',when:'1842; ended First Opium War',who:'China ceded Hong Kong; paid $21M indemnity; opened 5 treaty ports; granted extraterritoriality; accepted low fixed tariffs and most-favored-nation clauses.',why:'First of China\'s "unequal treaties." Template for subsequent humiliations. In China, symbolizes 155 years of national humiliation — ending only with Hong Kong\'s return in 1997.'},
+{unit:'u2',term:'Commodore Perry',when:'1853–1854; Japan',who:'US Navy Commodore Matthew Perry. Led "Black Ships" expedition to Japan on behalf of President Fillmore — to open Japanese ports as coaling stations.',why:'The Shogun\'s signing of the Treaty of Kanagawa (1854) without imperial authorization delegitimized the bakufu. Catalyzed Japan\'s domestic political crisis and ultimately the Meiji Restoration (1868).'},
+{unit:'u2',term:'The Meiji Restoration',when:'1868; Japan',who:'Overthrow of Tokugawa Shogunate by young samurai from Satsuma and Chōshū. Nominal restoration of power to Emperor Meiji. Rapidly transformed Japan: abolished samurai class, conscript army, Western institutions.',why:'The most dramatic political transformation in 19th-century East Asia. Explains why Japan became an imperial power by 1895 while China and Vietnam were colonized/humiliated. The Iwakura Mission shows how deliberately this was planned.'},
+{unit:'u2',term:'The First Sino-Japanese War',when:'1894–1895; over Korea',who:'War between Qing China and Meiji Japan triggered by the Donghak Rebellion in Korea. Japan defeated China\'s Beiyang Fleet and Army. Treaty of Shimonoseki (1895).',why:'Proved Japan had succeeded in modernizing while China had not. Catalyzed China\'s reform movements (Hundred Days of Reform, 1898). Ceded Taiwan; Korea became "independent" — leading to Japanese protectorate (1905) and annexation (1910).'},
+{unit:'u2',term:'The Kapsin Coup',when:'1884; Seoul, Joseon Korea',who:'Failed 3-day coup by Japanese-backed progressive reformers in Seoul. King Gojong requested Qing intervention; Yuan Shikai evicted the rebels.',why:'Led directly to the Treaty of Tianjin (1885): both China and Japan withdrew troops but agreed to notify each other before sending troops again — setting up the 1894 Sino-Japanese War. Korea became a proxy battleground.'},
+{unit:'u2',term:'Queen Min',when:'Joseon Korea; married King Gojong; d. 1895',who:'Queen consort of King Gojong. Real political power after forcing the Daewongun into retirement (1874). Sought Chinese, then Russian support against Japan. Assassinated by Japanese agents in her palace (October 1895).',why:'Her assassination enraged Korean public opinion against Japan and demonstrated how far Japan would go to control Korean politics. A pivotal moment accelerating Korean nationalism.'},
+{unit:'u2',term:'The Daewongun Prince',when:'Joseon Korea; regent 1864–1873',who:'Father of King Gojong; regent until Gojong and Queen Min forced him out. Strict isolationist: led Catholic purges (1866), repelled French flotilla, burned the USS General Sherman.',why:'Represents the "isolationist" option for resisting Western pressure — briefly effective but ultimately unsustainable. The contrast between his approach and Gojong\'s opening policies illustrates the impossible choices facing Korean leaders.'},
+{unit:'u2',term:'The Patenotre Treaty',when:'1884; ended Dai Nam\'s independence',who:'French-Vietnamese treaty dividing Vietnam into French protectorates: Tonkin (north) and Annam (south), alongside existing colony of Cochinchina.',why:'Completed French colonization of Vietnam. Ended Vietnam\'s tributary relationship with the Qing. Along with the Treaty of Saigon (1862) and French Indochina Union (1887), marks the complete loss of Vietnamese sovereignty that Ho Chi Minh\'s 1945 Declaration sought to reverse.'},
+{unit:'u3',term:'Sun Yat-sen',when:'China; 1866–1925; Republic of China era',who:'Chinese revolutionary and "Father of the Nation." British-educated physician; rejected by Li Hongzhang (1894). Founded Revolutionary Alliance (Tokyo, 1905). Three Principles: nationalism, democracy, people\'s livelihood.',why:'His rejection by Li Hongzhang catalyzed his radicalization. Founded the Republic of China (1911) and the Guomindang. His Three Principles became the ideological foundation of both the ROC and (partially) communist China.'},
+{unit:'u3',term:'The Wuchang Uprising (1911)',when:'China; October 9–10, 1911',who:'Accidental bomb explosion in Wuchang triggered a New Army mutiny against the Qing. A cascade of provincial secessions followed, overthrowing the dynasty.',why:'Ended 2,000 years of imperial rule in China. The "accidental" nature shows how fatally weak the Qing had become — one small trigger brought down the entire edifice.'},
+{unit:'u3',term:'Liang Qichao',when:'China; 1873–1929; exile in Japan after 1898',who:'Chinese reformer and journalist. Fled after Hundred Days of Reform. Translated Western ideas (Social Darwinism, nationalism) into Chinese. 1903 US trip convinced him China wasn\'t ready for democracy.',why:'His argument that Chinese are "clansmen not citizens" and need autocracy before democracy shows the internal debate about China\'s path. He influenced Korean reformers (Jang Jiyeon) and Vietnamese nationalists (Phan Boi Chau) — showing how Chinese intellectual life shaped pan-Asian nationalism.'},
+{unit:'u3',term:'The Hundred Days of Reform (1898)',when:'China; June–September 1898',who:'Emperor Guangxu, influenced by Kang Youwei and Liang Qichao, issued edicts reforming education, exams, bureaucracy, and promoting science. Empress Dowager Cixi staged a coup and reversed them.',why:'Proved the Qing was incapable of internal reform — convincing Sun Yat-sen\'s generation that only revolution could save China. Kang and Liang fled to Japan, where they influenced students who later founded the CCP.'},
+{unit:'u3',term:'Dōka (Assimilation)',when:'Japanese Korea from 1910; also Taiwan from 1895',who:'Japanese colonial policy requiring Koreans to speak Japanese, adopt Japanese names (sōshi-kaimei), worship at Shinto shrines, bow toward the Imperial Palace in Tokyo.',why:'Lost Names illustrates its daily violence: military drills, forced Japanese education, prohibition of Korean songs. The policy\'s brutality — and ultimate failure to erase Korean identity — explains why Korean nationalism strengthened under colonialism.'},
+{unit:'u3',term:'March First Movement (1919)',when:'Korea; March 1, 1919',who:'Nationwide Korean independence protests inspired by Wilson\'s "self-determination" at Versailles. Students, Ch\'ŏndogyo, Christians, and Buddhists collaborated. Japan cracked down brutally (7,000+ killed).',why:'Led Japan to shift to "Cultural Rule." Korea\'s founding national resistance moment — still commemorated as Independence Movement Day (Samiljeol). Shows the limits of Wilsonian promises for colonized peoples.'},
+{unit:'u3',term:'May Fourth Movement (1919)',when:'China; May 4, 1919',who:'~3,000 Chinese students marched in Beijing protesting the Treaty of Versailles awarding German holdings in Shandong to Japan. Grew into the "New Culture Movement."',why:'Radicalized a generation who founded the CCP in 1921. Together with the Korean March First Movement, shows how Wilsonian self-determination became a catalyst for East Asian anti-imperialism when its limitations were exposed.'},
+{unit:'u3',term:'Chinese Communist Party (CCP)',when:'Founded July 1921, Shanghai; won Civil War 1949',who:'Founded by Chen Duxiu and Li Dazhao with Comintern support; Mao Zedong among 13 original delegates. Adapted Marxism to a peasant society. Survived the Long March (1934–35).',why:'Its fusion of communist ideology with Chinese nationalism explains its success where Soviet-style urban proletarian strategy would have failed. Its 1949 victory shaped the Cold War in Asia.'},
+{unit:'u3',term:'The Long March (1934–35)',when:'China; fall 1934 to fall 1935',who:'Communist retreat from Guomindang encirclement in Jiangxi. ~100,000 began; ~10,000 survived to reach Shaanxi. Mao Zedong emerged as undisputed CCP leader.',why:'The CCP\'s central founding myth — demonstrating revolutionary sacrifice and the legitimacy of the communist cause. Shows how military defeat can be transformed into ideological victory.'},
+{unit:'u3',term:'The Mukden Incident (1931)',when:'Manchuria (Mukden/Shenyang); September 1931',who:'Japanese army officer Ishihara Kanji engineered an explosion on the South Manchuria Railway; used as pretext to occupy all of Manchuria and create puppet state Manchukuo under Puyi.',why:'Proved the Japanese army now operated completely outside civilian or even imperial control. Began Japan\'s 15-year war in China. The League of Nations\' failure to respond foreshadowed WWII.'},
+{unit:'u3',term:'The Nanjing Massacre (1937)',when:'China; December 1937–January 1938',who:'Japanese army killed 40,000–300,000+ Chinese civilians and POWs in Nanjing over six weeks. Mass rape and mass execution.',why:'Most visceral symbol of Japanese wartime atrocity. Documented in soldier Azuma Shiro\'s diary (cited in lectures). Remains the most contentious issue in China-Japan relations. Shows breakdown of military discipline and consequences of dehumanizing ideology.'},
+{unit:'u3',term:'Kokutai',when:'Meiji Japan (1889 onward); wartime Japan',who:'Japanese "national polity" — Japan\'s unique national essence embodied in the divine emperor. Introduced in the 1889 Meiji Constitution by Ito Hirobumi, replacing Christian language in the Prussian model.',why:'Central to the Imperial Rescript on Education (1890) and wartime mobilization — used to demand total self-sacrifice. Lost Names shows kokutai ideology imposed on Korean children through mandatory bowing and martial education.'},
+{unit:'u3',term:'The Meiji Constitution (1889)',when:'Japan; 1889–1947',who:'Western-style constitution drafted by Ito Hirobumi, modeled on the Prussian constitution. Divided power among Privy Council, Cabinet, Diet, and military general staff.',why:'Allowed the military to act independently of civilian oversight — a fatal flaw exploited by the Mukden Incident plotters. Its replacement by the 1947 MacArthur constitution (pacifist, democratic) represents the complete inversion of Meiji-era ideology.'},
+{unit:'u3',term:'Ho Chi Minh',when:'Vietnam; 1890–1969',who:'Vietnamese Communist revolutionary. Founded Vietnamese Communist Party (1930) and Viet Minh (1941). Declared independence September 2, 1945, modeled on the US Declaration.',why:'Led two wars of independence (France 1945–54, US 1955–75). His fusion of communism and Vietnamese nationalism made the resistance movement uniquely powerful. Quote: "Nothing is more precious than independence and freedom."'},
+{unit:'u3',term:'The Viet Minh',when:'Vietnam; founded 1941 in Cao Bang',who:'Việt Nam Độc Lập Đồng Minh Hội. Founded by Ho Chi Minh as a Communist-nationalist united front. Giap built the People\'s Army from the Viet Minh.',why:'Applied Giap\'s three-stage guerrilla strategy: defensive → stalemate → counteroffensive. Defeated France at Dien Bien Phu (1954). Showed that "people\'s war" could defeat technologically superior colonial armies.'},
+{unit:'u3',term:'The Geneva Conference (1954)',when:'1954; Geneva, Switzerland',who:'International conference ending the First Indochina War after Dien Bien Phu. Divided Vietnam at the 17th parallel into DRV (north) and State of Vietnam (south). Zhou Enlai brokered terms.',why:'China\'s strategic interests took priority over Vietnamese reunification — showing great power politics shaped even "nationalist" outcomes. Set up conditions for US military escalation and the second Vietnam War.'},
+{unit:'u3',term:'MacArthur\'s Occupation of Japan',when:'Japan; 1945–1952',who:'General MacArthur led SCAP (Supreme Commander for Allied Powers). Key reforms: pacifist constitution (1947), land reform, zaibatsu dissolution, Tokyo War Crimes Tribunals.',why:'"Reverse Course" from 1947 reversed many reforms as Cold War priorities shifted — Japan became America\'s primary anti-communist Pacific ally. Shaped Japan\'s "economic miracle" and the pacifist identity reflected in Article 9 and Grave of the Fireflies.'},
+{unit:'u3',term:'Grave of the Fireflies',when:'Set in Kobe, Japan, 1945; 1988 Studio Ghibli film',who:'Film (dir. Isao Takahata). Teenage Seita and young Setsuko orphaned by US firebombing; both ultimately die from starvation.',why:'Presents Japanese civilians as war victims — complicates the perpetrator/victim binary. Paired with Dr. Hida\'s Hiroshima testimony to show the full human cost of Japan\'s defeat. Connects to the debate about whether atomic bombs were "necessary."'},
+{unit:'u3',term:'Phan Boi Chau',when:'Vietnam; 1867–1940',who:'Vietnamese nationalist. Founded Duy Tan Hoi (1904); launched "Dong Du" (Study East) movement; met Liang Qichao in Tokyo. Arrested by France in Shanghai (1925).',why:'Illustrates the pan-Asian nationalist network linking China, Japan, Korea, and Vietnam. His failure to win Japanese support (France pressured Japan to expel him) shows the limits of pan-Asianism as a strategy against colonial powers.'},
+{unit:'u3',term:'The Shanghai Massacre (1927)',when:'China; April 12, 1927',who:'Chiang Kai-shek\'s Guomindang forces attacked Communist Party headquarters and labor unions in Shanghai, killing hundreds. Ended the first United Front between GMD and CCP.',why:'Forced CCP retreat to rural Jiangxi — shifting strategy from urban proletarian to rural peasant revolution. Mao Zedong\'s survival and the Long March (1934–35) that followed directly resulted from this massacre.'},
+];
+
+let deck=[...CARDS],idx=0,known=new Set(),unknown=new Set(),filter='all',flipped=false;
+
+function setFilter(u){
+  filter=u;
+  document.querySelectorAll('.fc-filter').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.fc-filter.'+u).classList.add('active');
+  deck=u==='all'?[...CARDS]:CARDS.filter(c=>c.unit===u);
+  idx=0;flipped=false;render();
+}
+
+function render(){
+  if(!deck.length)return;
+  const c=deck[idx%deck.length];
+  document.getElementById('fc-term-text').textContent=c.term;
+  document.getElementById('fc-term-back').textContent=c.term;
+  document.getElementById('fc-when').textContent='📍 '+c.when;
+  document.getElementById('fc-who').textContent=c.who;
+  document.getElementById('fc-why').textContent='★ Significance: '+c.why;
+  document.getElementById('fc-front').style.display=flipped?'none':'block';
+  const back=document.getElementById('fc-back');
+  back.style.display=flipped?'block':'none';
+  back.classList.toggle('visible',flipped);
+  const badge=document.getElementById('fc-known-badge');
+  if(known.has(c.term)){badge.style.display='block';badge.textContent='✓ Known';badge.className='known-badge known';}
+  else if(unknown.has(c.term)){badge.style.display='block';badge.textContent='✗ Review';badge.className='known-badge unknown';}
+  else{badge.style.display='none';}
+  document.getElementById('fc-progress').textContent=(idx%deck.length+1)+' / '+deck.length;
+  document.getElementById('known-counter').textContent='✓ '+known.size+' known · ✗ '+unknown.size+' reviewing';
+}
+
+function flipCard(){flipped=!flipped;render();}
+function markCard(k){const c=deck[idx%deck.length];if(k){known.add(c.term);unknown.delete(c.term);}else{unknown.add(c.term);known.delete(c.term);}nextCard();}
+function nextCard(){idx=(idx+1)%deck.length;flipped=false;render();}
+render();
+
+// PRACTICE TESTS
+const TESTS=[
+{title:'Test 1: Unit 1 Foundations',questions:[
+{q:'Which of the following best describes the purpose of the sankin-kotai system?',choices:['To promote economic exchange between Edo and the provinces','To keep daimyo financially drained and physically dependent on Edo','To allow the emperor to monitor the shogun\'s activities','To regulate travel by commoners on the major highways'],correct:1,exp:'Sankin-kotai ("alternate attendance") required daimyo to spend alternating years in Edo and their home domain, forcing enormous travel expenses that kept lords financially unable to fund rebellion.'},
+{q:'According to Stranger in the Shogun\'s City, what did Tsuneno pawn to fund her escape to Edo?',choices:['Her religious scriptures from Rinsenji temple','Her trousseau — padded silk robes and hairpins representing her status','A family sword passed down from her samurai ancestors','Land deeds from her first husband\'s family'],correct:1,exp:'Tsuneno pawned her trousseau — items representing her identity and years of labor. This "little betrayal" symbolized a decision that could never be undone — she shed her status to buy her freedom.'},
+{q:'What term describes the Qing legal category of people with debased/low status such as performers and sex workers?',choices:['Yangban','Jianmin','Ronin','Sirhak'],correct:1,exp:'Jianmin ("debased people") was the Qing legal category for performers, sex workers, slaves, and hereditary servants — distinct from commoners (liangmin) and subject to different social and legal norms, particularly regarding chastity.'},
+{q:'In what way was the Joseon yangban DIFFERENT from the Chinese gentry (shenshi)?',choices:['The gentry participated in civil service exams; yangban did not','Yangban status was essentially hereditary; gentry status was primarily exam-based','The gentry held military power; the yangban were restricted to civil roles','The yangban were wealthier and more politically powerful than the gentry'],correct:1,exp:'While both groups dominated their respective states, yangban status was essentially hereditary in Joseon — creating a closed aristocracy. In China, the gentry class was officially based on exam merit, allowing more social mobility in theory.'},
+{q:'Which of the following best captures Wang Fuzhi\'s philosophical argument?',choices:['China should modernize by learning from Manchu military organization','Confucian virtue required the emperor to accept all peoples under Heaven equally','Different peoples should live separately, and Chinese must resist Manchu "barbarian" influence','Korea and Japan should form an alliance with China to resist European expansion'],correct:2,exp:'Wang Fuzhi, a Ming loyalist after the 1644 conquest, developed early Chinese nationalism arguing Chinese and Manchus should live separately. He later inspired 19th-century reformers like Liang Qichao and Mao Zedong.'},
+]},
+{title:'Test 2: Unit 2 Imperialism',questions:[
+{q:'Professor Henrietta Harrison\'s revisionist argument about Qianlong\'s 1793 letter claims that:',choices:['Qianlong genuinely believed China had no use for Western goods or technology','Qianlong was strategically aware of British expansion and secretly deployed coastal defenses after the embassy','The letter was written by Qianlong\'s ministers without his knowledge','The "arrogant China" narrative accurately reflects Qing foreign policy attitudes'],correct:1,exp:'Harrison argues Qianlong was NOT simply arrogant — he knew Britain had conquered Bengal and secretly fortified Zhoushan and Macao after the embassy. The dismissive letter was a diplomatic maneuver to make the British leave without triggering immediate conflict.'},
+{q:'Which of the following was the PRIMARY cause of the First Opium War?',choices:['Lin Zexu\'s execution of a British merchant in Canton','The British trade deficit caused by massive silver outflows to buy Chinese goods','The Qing dynasty\'s refusal to allow the BEIC to open a factory in Beijing','The Qing\'s persecution of British Christian missionaries in Canton'],correct:1,exp:'The structural cause was a massive silver drain — Britain was spending millions of pounds of silver annually on Chinese goods but selling little China wanted. Bengal opium was the solution; its prohibition by Lin Zexu triggered the war.'},
+{q:'Which correctly describes the Missions Étrangères de Paris (MEP)?',choices:['A Jesuit organization founded in the 16th century to convert Japan','A French Catholic mission society whose missionaries\' persecution in Vietnam provided France\'s pretext for colonization','A British Protestant missionary organization active during the Opium War era','The organization that created quốc ngữ, the romanized Vietnamese script'],correct:1,exp:'The MEP (founded 1658) was the French Catholic society replacing Jesuits in Southeast Asia. Minh Mang\'s execution of MEP missionaries gave France its justification for attacking Danang in 1858.'},
+{q:'Which of the following was NOT one of the terms of the Treaty of Shimonoseki (1895)?',choices:['China recognized Korea as an independent state','China ceded Taiwan to Japan','China paid a 200 million tael indemnity to Japan','China ceded Hong Kong to Japan'],correct:3,exp:'Hong Kong had already been ceded to Britain in the Treaty of Nanjing (1842). The Treaty of Shimonoseki required China to recognize Korean independence, cede Taiwan, and pay a 200M tael indemnity to Japan.'},
+{q:'According to the Iwakura Mission readings, what was Kume Kunitake\'s key observation about European power?',choices:['European power rested on superior moral values derived from Christianity','European power was ancient and impossible for Japan to catch up to','European wealth and power was recent (post-1800), suggesting Japan could catch up with careful planning','European constitutions protected individual rights in ways that made their societies militarily stronger'],correct:2,exp:'Kume observed that just 40 years prior, Europe lacked trains, steamships, and telegraphs. This led him to conclude that with cautious planning, Japan could "catch up" — the intellectual foundation for the Meiji modernization program.'},
+]},
+{title:'Test 3: Unit 3 Nationalism & War',questions:[
+{q:'In his 1903 "Observations on a Trip to America," Liang Qichao concluded that Chinese people were "clansmen rather than citizens." What did he mean?',choices:['That Chinese people were unfamiliar with family relationships','That Chinese social organization was based on family/clan loyalty rather than national identity, making immediate democracy dangerous','That Chinese people were more civilized than Americans because they valued family above individualism','That the San Francisco Chinese community was organized along clan lines for mutual protection'],correct:1,exp:'Liang argued this "village mentality" — loyalty to family/clan over nation — made Chinese people unready for democracy. He concluded China needed 20–50 years of "enlightened autocracy" first.'},
+{q:'What was the significance of the Wuchang Uprising of October 1911?',choices:['It was a planned coup organized years in advance by Sun Yat-sen\'s Revolutionary Alliance','An accidental bomb explosion triggered a New Army mutiny that led to the collapse of the Qing dynasty','It was a peasant rebellion against Qing taxation co-opted by nationalists','It was a Qing military defense that temporarily suppressed the nationalist movement'],correct:1,exp:'The "accidental" nature — one bomb explosion triggering a military mutiny and cascade of provincial secessions — shows how weak the Qing had become. The dynasty collapsed not to a decisive planned assault but to a minor incident.'},
+{q:'Lost Names describes the narrator\'s Korean teacher defending him against a Japanese teacher. What ultimately happened to the Korean teacher?',choices:['He was promoted for demonstrating model citizenship','He was arrested, later released, fled to Manchuria to join the resistance — and was ultimately captured by Soviet troops and killed as a suspected Japanese spy','He was executed by the Japanese colonial authorities as a traitor','He fled to Shanghai and founded a Korean independence organization'],correct:1,exp:'The Korean teacher was arrested for defending the narrator, later released, fled to Manchuria with help from the narrator\'s uncle, and was ultimately killed by Soviet troops who suspected him of being a Japanese spy. His tragic fate illustrates the impossible position of Korean resisters.'},
+{q:'According to Dr. Shuntaro Hida\'s account, which correctly describes the progression of "atomic disease" (radiation sickness)?',choices:['Victims died immediately from the blast with no delayed effects','After a brief apparent recovery period, victims suddenly developed high fever, hair loss, bleeding, and died','Only those directly in the blast zone were affected; survivors beyond 1 mile had no consequences','The primary effects were blindness and deafness from the flash and explosion'],correct:1,exp:'Dr. Hida describes a deceptive initial apparent recovery period, followed by sudden high fever, bleeding from mucous membranes, hair loss, and death — "obeying the laws of nuclear physics" according to radiation dose.'},
+{q:'Ho Chi Minh\'s 1945 Declaration of Independence deliberately quoted from which documents?',choices:['The Meiji Constitution and the French Declaration of the Rights of Man','The US Declaration of Independence and the French Declaration of the Rights of Man','The UN Charter and the Atlantic Charter','The Chinese May Fourth Declaration and the Korean March First Declaration'],correct:1,exp:'Ho Chi Minh strategically modeled his text on both the US Declaration of Independence and the French Declaration of the Rights of Man — using the colonizers\' own stated values against them. A powerful rhetorical strategy that highlighted Western hypocrisy.'},
+]},
+{title:'Test 4: ID Identifications',questions:[
+{q:'Identify "Rangaku" — Which best describes its significance to the course?',choices:['The Japanese status system organizing society into samurai, farmers, artisans, and merchants','The Dutch Learning tradition in Japan that advanced Western scientific knowledge and prepared Japan for rapid modernization after Perry','The Japanese term for the pleasure district culture celebrated in ukiyo-e prints','The alternate attendance system requiring daimyo to spend time in Edo'],correct:1,exp:'Rangaku (Dutch Learning) was the study of Dutch/Western texts in Japan between 1720 and the mid-1800s. Scholars like Sugita Genpaku advanced Japanese anatomy, astronomy, and medicine — creating intellectual foundations for Meiji modernization that China lacked.'},
+{q:'Identify "The Kapsin Coup" — Which is the most accurate identification?',choices:['A 1911 uprising in China that overthrew the Qing dynasty','A 1884 failed coup in Seoul by Japan-backed progressive reformers; ended when King Gojong requested Qing intervention from Yuan Shikai','A 1895 Japanese military operation that assassinated Queen Min of Korea','A 1882 mutiny by Joseon soldiers against the new Western-trained army, supported by the Daewongun'],correct:1,exp:'The Kapsin Coup (1884) was a 3-day failed coup by Japanese-backed reformers in Seoul. Yuan Shikai evicted the rebels; the aftermath produced the Treaty of Tianjin (1885) which set conditions for the 1894 Sino-Japanese War.'},
+{q:'Identify "Kokutai" — Which statement best captures its significance?',choices:['The Japanese concept of national polity embodied in the divine emperor — used to demand absolute loyalty and military sacrifice in the Meiji Constitution and Rescript on Education','The Korean concept of practical learning (sirhak) emphasizing agricultural reform','The Qing concept of Han Chinese cultural superiority over Manchu rulers','The Vietnamese concept of national sovereignty used by Ho Chi Minh in his 1945 Declaration'],correct:0,exp:'Kokutai ("national polity") was introduced in the 1889 Meiji Constitution by Ito Hirobumi, replacing Christian language from the Prussian model. Central to the 1890 Rescript on Education — used to demand subjects value their lives "lightly as dust" for the nation.'},
+{q:'Identify "The Daewongun Prince" — Which best describes his historical significance?',choices:['He was King Gojong\'s son who led the Kapsin Coup of 1884 against Japan','He was King Gojong\'s father and regent; a strict isolationist who led Catholic purges, repelled the French, and burned the USS General Sherman','He was a reformist Joseon official who advocated learning from Qing administrative reforms','He was the Chinese military commander Yuan Shikai\'s Korean political ally during the 1880s'],correct:1,exp:'The Daewongun (King Gojong\'s father, regent 1864–73) represented the Korean isolationist option: brutal Catholic purges (1866), repelled the French flotilla, burned the American USS General Sherman. His forced retirement opened Korea to the Japan-Korea Treaty (1876).'},
+{q:'Identify "Alexandre de Rhodes" — What was his most lasting contribution?',choices:['He translated Confucian classics into Latin, facilitating European understanding of Chinese civilization','He created quốc ngữ, the romanized Vietnamese script, and sent reports about Vietnam\'s resources back to France','He established the first Catholic seminary in Japan that survived the Tokugawa persecution','He was the French colonial governor who created the opium monopoly funding Hanoi\'s infrastructure'],correct:1,exp:'Alexandre de Rhodes (Jesuit, 1591–1660) created quốc ngữ — the romanized script for Vietnamese still used today. His reports on Vietnam\'s natural riches also attracted French Catholic missionary interest that eventually led to colonization via the MEP.'},
+]},
+{title:'Test 5: Comparison & Significance',questions:[
+{q:'Which BEST explains why Japan modernized successfully after Perry\'s 1853 arrival while China did not equally succeed after the Opium War (1842)?',choices:['Japan had a more literate population and stronger Buddhist educational traditions','Japan\'s Meiji Restoration created a centralized state capable of systematic reform, while China\'s Qing dynasty faced internal rebellions and could not implement change','Japan received more favorable treaty terms from the United States than China received from Britain','China was geographically too large to reform, while Japan\'s small size made change manageable'],correct:1,exp:'Japan\'s Meiji Restoration (1868) created a powerful central government implementing nationwide reforms — conscript army, industrialization, new constitution. China\'s Self-Strengthening Movement was partial and obstructed, as Sun Yat-sen observed: even Li Hongzhang faced "enormous obstruction" from colleagues.'},
+{q:'The Treaty of Nanjing (1842) and Japan\'s Treaty of Amity and Commerce (1858) were similar in that both:',choices:['Required the losing country to cede territory permanently to the winning power','Included extraterritoriality, fixed low tariffs, and most-favored-nation clauses that undermined national sovereignty','Were negotiated with Britain under similar military circumstances','Were willingly signed as mutually beneficial commercial agreements'],correct:1,exp:'Both treaties imposed extraterritoriality (foreigners tried under their own law), fixed low tariffs (removing tariff autonomy), and most-favored-nation clauses. Japan\'s leaders recognized this structural similarity and used the injustice as motivation for Meiji modernization.'},
+{q:'Ho Chi Minh\'s Declaration of Independence (1945) and the Korean March First Declaration (1919) share which characteristic?',choices:['Both explicitly called for armed military resistance against colonial powers','Both used the language of Western liberal self-determination against the colonial powers who claimed to represent those values','Both were issued by Communist Party organizations with Soviet Comintern support','Both resulted in immediate independence for their respective countries'],correct:1,exp:'The March First Declaration invoked Versailles "self-determination"; Ho Chi Minh quoted the US and French Declarations. Both strategically turned Western liberal values against the colonial powers who professed them — and both discovered those values didn\'t apply to Asian peoples.'},
+{q:'According to Fukuzawa Yukichi\'s Outline of a Theory of Civilization (1875), what was Japan\'s most URGENT task?',choices:['Military rearmament to resist Western powers through force if necessary','Closing the "intelligence gap" with the West through education and reforming national public opinion','Abandoning all Confucian traditions and adopting Western customs wholesale','Creating an alliance with China and Korea to jointly resist Western imperialism'],correct:1,exp:'Fukuzawa argued Japan was not behind the West in private morality, but behind in "intelligence" — literature, science, commerce, industry. The urgent task was to "rectify ills of public opinion" through education, shifting the national spirit.'},
+{q:'In Yu Hua\'s novel To Live, what is the central irony of Fugui\'s situation at the end of the excerpt?',choices:['Fugui discovers his wife Jiazhen has secretly hoarded silver coins','Long Er, the landlord of Fugui\'s former land, is executed as a "despotic landlord" — meaning Fugui would have faced the firing squad had he not gambled away his property','Fugui is recognized as a war hero by the Communist Liberation Army','His daughter Fengxia regains her voice after Communist land reform gives the family hope'],correct:1,exp:'The central irony: Fugui\'s seemingly catastrophic gambling loss of his family property becomes what saves his life under Communist land reform. Long Er is executed as a "despotic landlord" for owning the very land Fugui once held. As Fugui reflects: if he hadn\'t been a prodigal son, he would have faced the firing squad.'},
+]},
+];
+
+let scores={},answers={};
+
+function renderTests(){
+  const tabs=document.getElementById('test-tabs');
+  tabs.innerHTML='';
+  TESTS.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='test-tab'+(i===0?' active':'');
+    b.textContent='Test '+(i+1);
+    b.onclick=()=>showTest(i);
+    tabs.appendChild(b);
+  });
+  showTest(0);
+}
+
+function showTest(i){
+  document.querySelectorAll('.test-tab').forEach((b,j)=>b.classList.toggle('active',j===i));
+  const test=TESTS[i];
+  const cont=document.getElementById('test-container');
+  const sb=document.getElementById('test-score-bar');
+  const sa=document.getElementById('test-submit-area');
+  let html='<h3 style="font-family:\'Playfair Display\',serif;color:var(--gold);font-size:1.05rem;margin-bottom:1rem;">'+test.title+'</h3>';
+  test.questions.forEach((q,qi)=>{
+    html+='<div class="test-question" id="tq-'+i+'-'+qi+'"><div class="q-num">QUESTION '+(qi+1)+' OF '+test.questions.length+'</div><div class="q-text">'+q.q+'</div><div class="q-choices">';
+    q.choices.forEach((c,ci)=>{html+='<button class="q-choice" onclick="sel('+i+','+qi+','+ci+')" id="qa-'+i+'-'+qi+'-'+ci+'">'+String.fromCharCode(65+ci)+') '+c+'</button>';});
+    html+='</div><div class="q-explanation" id="qex-'+i+'-'+qi+'">'+q.exp+'</div></div>';
+  });
+  cont.innerHTML=html;
+  if(scores[i]!==undefined){
+    sb.innerHTML='<div class="score-bar"><div class="score-num">'+scores[i]+'/'+test.questions.length+'</div><div class="score-label">Score on Test '+(i+1)+'<br><span style="font-size:.72rem;color:var(--text3)">Explanations shown below each question</span></div></div>';
+    restore(i);sa.innerHTML='';
+  } else {
+    sb.innerHTML='';
+    sa.innerHTML='<button class="btn btn-gold" onclick="submit('+i+')">Submit Test '+(i+1)+'</button>';
+  }
+}
+
+function sel(ti,qi,ci){
+  if(scores[ti]!==undefined)return;
+  if(!answers[ti])answers[ti]={};
+  answers[ti][qi]=ci;
+  const p=document.getElementById('tq-'+ti+'-'+qi);
+  p.querySelectorAll('.q-choice').forEach((b,j)=>{b.style.borderColor=j===ci?'var(--gold)':'';});
+}
+
+function submit(ti){
+  const test=TESTS[ti];
+  let s=0;
+  test.questions.forEach((q,qi)=>{
+    const ch=answers[ti]?.[qi];
+    const ok=ch===q.correct;
+    if(ok)s++;
+    q.choices.forEach((_,ci)=>{
+      const b=document.getElementById('qa-'+ti+'-'+qi+'-'+ci);
+      b.classList.add('disabled');b.style.borderColor='';
+      if(ci===q.correct)b.classList.add('correct');
+      else if(ci===ch&&!ok)b.classList.add('wrong');
+    });
+    document.getElementById('qex-'+ti+'-'+qi).classList.add('visible');
+  });
+  scores[ti]=s;
+  document.getElementById('test-score-bar').innerHTML='<div class="score-bar"><div class="score-num">'+s+'/'+test.questions.length+'</div><div class="score-label">Score on Test '+(ti+1)+'<br><span style="font-size:.72rem;color:var(--text3)">See explanations below each question</span></div></div>';
+  document.getElementById('test-submit-area').innerHTML='';
+}
+
+function restore(ti){
+  TESTS[ti].questions.forEach((q,qi)=>{
+    const ch=answers[ti]?.[qi];
+    q.choices.forEach((_,ci)=>{
+      const b=document.getElementById('qa-'+ti+'-'+qi+'-'+ci);
+      b.classList.add('disabled');
+      if(ci===q.correct)b.classList.add('correct');
+      else if(ci===ch&&ch!==q.correct)b.classList.add('wrong');
+    });
+    document.getElementById('qex-'+ti+'-'+qi).classList.add('visible');
+  });
+}
+
+renderTests();
+</script>
+</body>
+</html>
